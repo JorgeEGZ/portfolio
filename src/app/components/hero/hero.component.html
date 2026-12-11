@@ -1,0 +1,25 @@
+<div class="container hero-layout">
+  <div class="hero-copy">
+    <p class="module-label">01 / ENGINEERING PROFILE</p>
+    <h1 aria-label="Jorge Eduardo Gallo Zuluaga">JORGE EDUARDO<br>GALLO ZULUAGA</h1>
+    <p class="role"><span class="sr-only">Full Stack Developer</span><span appTypewriter [typewriterWords]="roles" aria-hidden="true">Full Stack Developer.</span></p>
+    <p class="specialties">{{ 'Desarrollo de software · Infraestructura · Automatización' | translate }}</p>
+    <p class="intro">{{ 'Desarrollador Full Stack con experiencia en aplicaciones web, APIs REST, automatización de procesos y administración de infraestructura. Interesado en la ingeniería de software, los sistemas concurrentes y el desarrollo de soluciones mantenibles.' | translate }}</p>
+    <div class="hero-actions"><a class="btn primary" href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m4 5 7 7-7 7m10 0h7"/></svg>{{ 'Explorar proyectos' | translate }}</a><a class="btn" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>{{ 'Contacto' | translate }}</a><div class="secondary-action"><a class="btn" [href]="cvHref" [download]="cvFilename" [attr.aria-label]="'Descargar CV en {language}' | translate: { language: cvLanguage }">{{ 'Descargar CV' | translate }}</a></div><nav class="profile-links" [attr.aria-label]="'Redes profesionales' | translate"><a [href]="contact.socialLinks.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 2-5-2-7-2m14 4v-3a3 3 0 0 0-.8-2.3c3-.3 6-1.4 6-6.5a5 5 0 0 0-1.4-3.5 5 5 0 0 0-.1-3.5S18.5 2 16 4a13 13 0 0 0-8 0C5.5 2 4.3 2.2 4.3 2.2a5 5 0 0 0-.1 3.5A5 5 0 0 0 2.8 9c0 5.1 3 6.2 6 6.5A3 3 0 0 0 8 18v3"/></svg></a><a [href]="contact.socialLinks.linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM2 9h4v13H2zm7 0h4v1.8c.6-1.1 1.9-2 3.8-2 4.1 0 4.2 2.8 4.2 6.4V22h-4v-6c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V22H9z"/></svg></a></nav></div>
+  </div>
+  <aside class="console" [attr.aria-label]="'PROFILE.JSON: perfil profesional' | translate">
+    <div class="console-head"><span class="lights" aria-hidden="true">● ● ●</span><span>PROFILE.JSON</span></div>
+    <div class="code" [attr.aria-label]="'Datos profesionales' | translate">
+      <div class="comment">// PROFILE.JSON</div>
+      <div>{{ '{' }}</div>
+      <div class="code-line"><span class="key">"role"</span>: <span class="value">"{{ profile.role | translate }}"</span>,</div>
+      <div class="code-line"><span class="key">"location"</span>: <span class="value">"{{ contact.location | translate }}"</span>,</div>
+      <div class="code-line"><span class="key">"education"</span>: <span class="value">"{{ profile.education | translate }}"</span>,</div>
+      <div class="code-line"><span class="key">"focus"</span>: [</div>
+      <div class="code-line deeper" *ngFor="let focus of profile.focus; let last = last"><span class="value">"{{ focus | translate }}"</span>{{ last ? '' : ',' }}</div>
+      <div class="code-line">],</div>
+      <div class="code-line"><span class="key">"status"</span>: <span class="value">"{{ profile.status | translate }}"</span></div>
+      <div>{{ '}' }}</div>
+    </div>
+  </aside>
+</div>

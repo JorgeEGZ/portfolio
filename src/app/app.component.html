@@ -1,0 +1,16 @@
+<a class="skip-link" href="#main-content">{{ 'Saltar al contenido' | translate }}</a>
+<app-header (navigateToSection)="navigateToSection($event)"></app-header>
+<div class="workspace">
+  <div class="context-bar"><span aria-hidden="true" class="prompt">❯_</span><span class="context-path">~/portfolio/overview</span><span class="availability"><span class="status-dot" aria-hidden="true"></span> {{ 'Disponible para oportunidades profesionales' | translate }}</span><app-language-switcher></app-language-switcher></div>
+  <main id="main-content" tabindex="-1">
+    <section tabindex="-1" id="hero" [attr.aria-label]="'Inicio' | translate"><app-hero></app-hero></section>
+    <section tabindex="-1" id="about" [attr.aria-label]="'Sobre mí' | translate" appReveal="left"><app-about></app-about></section>
+    <section tabindex="-1" id="experience" [attr.aria-label]="'Experiencia' | translate" appReveal="right"><app-experience></app-experience></section>
+    <section tabindex="-1" id="projects" [attr.aria-label]="'Proyectos' | translate"><app-projects></app-projects></section>
+    <section tabindex="-1" id="education" [attr.aria-label]="'Educación' | translate" appReveal="left"><app-education></app-education></section>
+    <section tabindex="-1" id="skills" [attr.aria-label]="'Habilidades' | translate" appReveal="up"><app-skills></app-skills></section>
+    <section tabindex="-1" id="capabilities" [attr.aria-label]="'Capacidades' | translate"><app-capabilities></app-capabilities></section>
+    <section tabindex="-1" id="contact" [attr.aria-label]="'Contacto' | translate" appReveal="fade"><app-contact></app-contact></section>
+  </main>
+  <app-footer></app-footer>
+</div>

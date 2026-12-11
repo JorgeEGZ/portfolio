@@ -1,0 +1,33 @@
+:host { display: block; min-width: 0; }
+.container { width: 100%; }
+.module-heading { margin-bottom: 6px; }
+.module-label { margin-bottom: 2px; }
+h2 { font: 700 clamp(20px, 2vw, 24px)/1.25 var(--font-mono); margin: 0; }
+.experience-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(220px, .85fr); gap: 18px; align-items: center; }
+.experience-log { border-left: 1px solid var(--accent); margin-left: 7px; min-width: 0; }
+.log-entry { position: relative; margin-left: 20px; padding: 5px 0; border-top: 1px solid var(--border); }
+.log-entry:last-child { border-bottom: 1px solid var(--border); }
+.timeline-node { position: absolute; top: 10px; left: -27px; width: 13px; height: 13px; border: 2px solid var(--accent); background: var(--bg); border-radius: 50%; }
+.entry-overview { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; margin: 0; font-size: 13px; font-weight: 400; }
+.job-labels { display: grid; min-width: 0; flex: 1; line-height: 1.35; }
+.company { color: var(--text); font-weight: 600; font-size: 14px; }
+.position { color: var(--text); }
+.period { font: 12px/1.4 var(--font-mono); color: var(--technical); text-align: right; max-width: 260px; }
+details { font-size: 13px; }
+summary { display: flex; align-items: center; width: 100%; min-height: 44px; cursor: pointer; color: var(--text); list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary svg { width: 13px; height: 13px; flex: none; color: var(--accent); transition: transform .2s; }
+details[open] summary svg { transform: rotate(90deg); }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { summary svg { transition: none; } }
+details p { margin: 8px 0; }
+h4 { color: var(--text); font-size: 13px; margin: 8px 0 4px; }
+li { margin-bottom: 4px; }
+.tags { gap: 5px; margin: 8px 0; }
+.tags span { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 3px 5px; }
+.key-tech { padding: 16px; border-color: var(--border); background: linear-gradient(135deg, rgba(60,168,248,.06), transparent 75%), var(--panel); }
+.key-tech p:last-child { font-size: 12px; line-height: 1.45; }
+@media (max-width: 760px) { .experience-layout { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .entry-overview { flex-wrap: wrap; } .period { flex-basis: 100%; text-align: left; padding-left: 21px; } }
+
+.key-tech app-technology-icon { flex-basis: 14px; width: 14px; height: 14px; }

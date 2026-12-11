@@ -1,0 +1,10 @@
+:host { display: block; min-width: 0; }
+footer { background: var(--bg); border-top: 1px solid var(--border); padding: 10px 0; }
+.container { width: 100%; padding-inline: clamp(16px, 2.5vw, 32px); }
+.footer-layout { display: flex; align-items: center; justify-content: space-between; gap: 8px 18px; flex-wrap: wrap; }
+p { margin: 0; font: 11px/1.5 var(--font-mono); }
+p span { color: var(--accent); margin-inline: 5px; }
+nav { display: flex; flex-direction: row; flex-wrap: wrap; gap: 5px 12px; font: 11px/1.5 var(--font-mono); }
+nav a { padding-block: 4px; }
+@media (min-width: 1001px) { footer { padding-left: clamp(192px, 16vw, 220px); } }
+

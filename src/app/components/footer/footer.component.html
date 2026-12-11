@@ -1,0 +1,13 @@
+<footer>
+  <div class="container footer-layout">
+    <p>© {{ year }} Jorge Eduardo Gallo Zuluaga <span aria-hidden="true">|</span> {{ "Full Stack Developer · Cali, Colombia" | translate }}</p>
+    <nav [attr.aria-label]="'Navegación rápida' | translate">
+      <a href="#hero">{{ "Inicio" | translate }}</a><a href="#about">{{ "Perfil" | translate }}</a><a href="#experience">{{ "Experiencia" | translate }}</a><a href="#projects">{{ "Proyectos" | translate }}</a><a href="#skills">{{ "Stack" | translate }}</a><a href="#education">{{ "Formación" | translate }}</a><a href="#contact">{{ "Contacto" | translate }}</a>
+    </nav>
+    <nav [attr.aria-label]="'Redes del pie de página' | translate">
+      <a [href]="contact.socialLinks.github" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a [href]="contact.socialLinks.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a [href]="'mailto:' + contact.email">{{ "Correo ↗" | translate }}</a>
+    </nav>
+  </div>
+</footer>

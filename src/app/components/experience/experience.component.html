@@ -1,0 +1,27 @@
+<div class="container">
+  <header class="module-heading">
+    <p class="module-label">03 / EXPERIENCE LOG</p>
+    <h2>{{ 'Experiencia profesional' | translate }}</h2>
+  </header>
+  <div class="experience-layout">
+    <div class="experience-log">
+      <article *ngFor="let job of experiences; let i = index" class="log-entry">
+        <span class="timeline-node" aria-hidden="true"></span>
+        <details>
+          <summary [attr.aria-label]="'Ver funciones y tecnologías de {position} en {company}' | translate: { position: (job.position | translate), company: job.company }"><h3 class="entry-overview"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 3 5 5-5 5"/></svg><span class="job-labels"><span class="company">{{ job.company }}</span><span class="position">{{ job.position | translate }}</span></span><span class="period">{{ job.period | translate }}</span></h3></summary>
+          <p>{{ job.description | translate }}</p>
+          <h4>{{ 'Responsabilidades' | translate }}</h4>
+          <ul><li *ngFor="let item of job.responsibilities">{{ item | translate }}</li></ul>
+          <div class="tags" *ngIf="job.technologies.length" [attr.aria-label]="'Tecnologías' | translate">
+            <span *ngFor="let tech of job.technologies"><app-technology-icon [technology]="tech"></app-technology-icon>{{ tech | translate }}</span>
+          </div>
+        </details>
+      </article>
+    </div>
+    <aside class="key-tech panel" [attr.aria-label]="'Tecnologías clave' | translate">
+      <p class="module-label">{{ 'TECNOLOGÍAS CLAVE' | translate }}</p>
+      <div class="tags"><span><app-technology-icon technology="Angular"></app-technology-icon>Angular</span><span><app-technology-icon technology="TypeScript"></app-technology-icon>TypeScript</span><span><app-technology-icon technology="Python"></app-technology-icon>Python</span><span><app-technology-icon technology="Django"></app-technology-icon>Django</span><span><app-technology-icon technology="Docker"></app-technology-icon>Docker</span><span><app-technology-icon technology="Linux"></app-technology-icon>Linux</span><span><app-technology-icon technology="PostgreSQL"></app-technology-icon>PostgreSQL</span><span><app-technology-icon technology="GitLab"></app-technology-icon>GitLab</span><span><app-technology-icon technology="Proxmox VE"></app-technology-icon>Proxmox VE</span></div>
+      <p>{{ 'FastAPI y Rust: proyectos personales. AWS: conocimientos básicos.' | translate }}</p>
+    </aside>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+// Spanish source strings are the stable lookup keys; navigation IDs and facts remain untouched.
+export const SHELL_ENGLISH: Readonly<Record<string, string>> = {
+  'Idioma': 'Language',
+  'Saltar al contenido': 'Skip to content',
+  'Disponible para oportunidades profesionales': 'Open to professional opportunities',
+  'Inicio': 'Home',
+  'Sobre mí': 'About me',
+  'Experiencia': 'Experience',
+  'Proyectos': 'Projects',
+  'Educación': 'Education',
+  'Habilidades': 'Skills',
+  'Capacidades': 'Capabilities',
+  'Contacto': 'Contact',
+  'Panel de navegación': 'Navigation panel',
+  'DISPONIBLE': 'AVAILABLE',
+  'Principal': 'Main',
+  'Redes profesionales': 'Professional networks',
+  'Todos los módulos': 'All modules',
+  'Menú': 'Menu',
+  'Cerrar': 'Close',
+  'Perfil': 'Profile',
+  'Formación': 'Education',
+  'Stack tecnológico': 'Technology stack',
+  'Construyendo soluciones con tecnología.': 'Building solutions with technology.',
+  'Portafolio profesional de Jorge Gallo, desarrollador Full Stack con experiencia en Angular, Python, APIs REST, Docker e infraestructura, interesado en arquitectura de software y automatización.': 'Professional portfolio of Jorge Gallo, a Full Stack developer experienced in Angular, Python, REST APIs, Docker and infrastructure, interested in software architecture and automation.'
+};

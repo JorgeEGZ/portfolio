@@ -1,0 +1,54 @@
+<div class="container">
+  <p class="module-label">08 / CONTACT</p>
+  <div class="contact-layout">
+    <details class="contact-composer" open>
+      <summary [attr.aria-label]="'Construyamos algo juntos: abrir canales y formulario de correo' | translate"><h2>{{ "Construyamos algo juntos" | translate }}<svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg></h2></summary>
+      <div class="channel-details">
+        <p>{{ "Estoy abierto a nuevas oportunidades profesionales, proyectos de desarrollo de software y colaboraciones tecnológicas." | translate }}</p>
+        <p>{{ contactInfo.location }}</p>
+        <p>{{ "Modalidad remota de interés · Disponibilidad inmediata" | translate }}</p>
+        <p>{{ "Correo" | translate }}: <a [href]="'mailto:' + contactInfo.email">{{ contactInfo.email }}</a></p>
+        <p>{{ "Teléfono y WhatsApp" | translate }}: {{ contactInfo.phone }}</p>
+        <p><a [href]="contactInfo.socialLinks.github" target="_blank" rel="noopener noreferrer">GitHub ↗</a> · <a [href]="contactInfo.socialLinks.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a> · <a [href]="contactInfo.socialLinks.whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a> · <a [href]="'tel:' + contactInfo.phone.replaceAll(' ', '')">{{ "Llamar" | translate }}</a></p>
+      </div>
+      <form #form="ngForm" (ngSubmit)="sendMessage(form)" class="contact-form panel" novalidate>
+        <p class="kicker">{{ "COMPOSITOR / CLIENTE DE CORREO" | translate }}</p>
+        <h3>{{ "Preparar un correo" | translate }}</h3>
+        <p id="form-help" class="small">{{ "Este formulario abre tu cliente de correo. No envía mensajes ni guarda tus datos en este sitio. Si no tenés un cliente configurado, copiá el correo que aparece en esta sección y escribí desde tu webmail." | translate }}</p>
+        <div class="field">
+          <label for="name">{{ "Nombre (obligatorio)" | translate }}</label>
+          <input id="name" name="name" type="text" autocomplete="name" [(ngModel)]="formData.name" #name="ngModel" required maxlength="100" pattern="[\s\S]*\S[\s\S]*" [attr.aria-invalid]="(name.touched || form.submitted) && name.invalid" aria-describedby="name-error">
+          <p id="name-error" class="error" *ngIf="(name.touched || form.submitted) && name.invalid">{{ "Completá este campo con texto válido." | translate }}</p>
+        </div>
+        <div class="field">
+          <label for="email">{{ "Correo electrónico (obligatorio)" | translate }}</label>
+          <input id="email" name="email" type="email" autocomplete="email" [(ngModel)]="formData.email" #email="ngModel" required email maxlength="254" pattern="[\s\S]*\S[\s\S]*" [attr.aria-invalid]="(email.touched || form.submitted) && email.invalid" aria-describedby="email-error">
+          <p id="email-error" class="error" *ngIf="(email.touched || form.submitted) && email.invalid">{{ "Ingresá un correo electrónico válido." | translate }}</p>
+        </div>
+        <div class="field">
+          <label for="subject">{{ "Asunto (obligatorio)" | translate }}</label>
+          <input id="subject" name="subject" type="text" autocomplete="off" [(ngModel)]="formData.subject" #subject="ngModel" required maxlength="150" pattern="[\s\S]*\S[\s\S]*" [attr.aria-invalid]="(subject.touched || form.submitted) && subject.invalid" aria-describedby="subject-error">
+          <p id="subject-error" class="error" *ngIf="(subject.touched || form.submitted) && subject.invalid">{{ "Completá este campo con texto válido." | translate }}</p>
+        </div>
+        <div class="field">
+          <label for="message">{{ "Mensaje (obligatorio)" | translate }}</label>
+          <textarea id="message" name="message" rows="5" [(ngModel)]="formData.message" #message="ngModel" required maxlength="1500" pattern="[\s\S]*\S[\s\S]*" [attr.aria-invalid]="(message.touched || form.submitted) && message.invalid" aria-describedby="message-error"></textarea>
+          <p id="message-error" class="error" *ngIf="(message.touched || form.submitted) && message.invalid">{{ "Completá este campo con texto válido." | translate }}</p>
+        </div>
+        <button class="btn primary" type="submit" [disabled]="opening" [attr.aria-busy]="opening" aria-describedby="form-help">{{ (opening ? 'Abriendo correo…' : 'Abrir cliente de correo') | translate }}</button>
+        <p role="status" aria-live="polite">{{ feedback | translate }}</p>
+      </form>
+    </details>
+    <div class="channel">
+      <p>{{ "Estoy abierto a nuevas oportunidades profesionales, proyectos de desarrollo de software y colaboraciones tecnológicas." | translate }}</p>
+      <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-13a7 7 0 0 0-14 0c0 6.9 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg>{{ contactInfo.location }}</p>
+      <a class="btn primary" [href]="'mailto:' + contactInfo.email">{{ "Abrir mi correo →" | translate }}</a>
+      <nav class="contact-links" [attr.aria-label]="'Canales de contacto' | translate">
+        <a [href]="contactInfo.socialLinks.github" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'GitHub, abrir perfil en una pestaña nueva' | translate"><img src="assets/icons/social/github.svg" width="24" height="24" alt="" aria-hidden="true"></a>
+        <a [href]="contactInfo.socialLinks.linkedin" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'LinkedIn, abrir perfil en una pestaña nueva' | translate"><img src="assets/icons/social/linkedin.svg" width="24" height="24" alt="" aria-hidden="true"></a>
+        <a [href]="contactInfo.socialLinks.whatsapp" target="_blank" rel="noopener noreferrer" [attr.aria-label]="('WhatsApp, contactar al {phone} en una pestaña nueva' | translate: { phone: contactInfo.phone })"><img src="assets/icons/social/whatsapp.svg" width="24" height="24" alt="" aria-hidden="true"></a>
+        <a [href]="'tel:' + contactInfo.phone.replaceAll(' ', '')" [attr.aria-label]="('Llamar al {phone}' | translate: { phone: contactInfo.phone })"><img src="assets/icons/social/telephone.svg" width="24" height="24" alt="" aria-hidden="true"></a>
+      </nav>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="container">
+  <header class="module-heading">
+    <p class="module-label">02 / PROFILE</p>
+    <h2>{{ 'Sobre mí' | translate }}</h2>
+  </header>
+  <div class="about-layout">
+    <div class="narrative">
+      <p>{{ 'Soy desarrollador Full Stack y estudiante de Ingeniería de Sistemas, con experiencia en desarrollo web, APIs REST y administración de infraestructura. Me apasiona la arquitectura de software, los sistemas concurrentes y las soluciones escalables.' | translate }}</p>
+      <details>
+        <summary>{{ 'Más sobre mi perfil' | translate }}</summary>
+        <p>{{ 'He participado en el desarrollo y mantenimiento de aplicaciones empresariales, desde funcionalidades frontend y backend hasta pruebas, documentación y despliegue.' | translate }}</p>
+        <p>{{ 'En proyectos personales exploro sistemas concurrentes con Rust y la orquestación de agentes de IA. Me interesa aprender continuamente y diseñar software mantenible que responda a necesidades reales.' | translate }}</p>
+        <p>{{ 'Áreas de interés: aplicaciones web (frontend, backend e integración de APIs REST); infraestructura (contenedores, virtualización y administración de entornos); ingeniería de software (arquitectura, documentación y calidad); exploración personal (sistemas concurrentes y agentes de IA). Los intereses no equivalen a experiencia profesional.' | translate }}</p>
+      </details>
+    </div>
+    <div class="profile-index" [attr.aria-label]="'Perfil en breve' | translate">
+      <article class="panel"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 17 24 7l21 10-21 10zM11 21v12c8 7 18 7 26 0V21M44 17v16"/><circle cx="44" cy="35" r="2"/></svg><h3>{{ 'Formación' | translate }}</h3><p>{{ 'Ingeniería de Sistemas' | translate }}</p></article>
+      <article class="panel"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 12-12 12 12 12m16-24 12 12-12 12M28 8l-8 32"/></svg><h3>{{ 'Especialidades' | translate }}</h3><p>Angular · Python · Docker</p></article>
+      <article class="panel"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="22" cy="26" r="17"/><circle cx="22" cy="26" r="10"/><circle cx="22" cy="26" r="3"/><path d="m22 26 16-16m-1-5v6h6"/></svg><h3>{{ 'Intereses' | translate }}</h3><p>{{ 'Arquitectura · IA · Infraestructura' | translate }}</p></article>
+    </div>
+  </div>
+</div>

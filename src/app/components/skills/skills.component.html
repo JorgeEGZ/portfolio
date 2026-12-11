@@ -1,0 +1,14 @@
+<div class="container">
+  <p class="module-label">06 / TECH STACK <span class="scope-note">{{ '· FastAPI: proyectos · AWS: básico' | translate }}</span></p>
+  <h2>{{ 'Habilidades técnicas' | translate }}</h2>
+  <div class="skills-grid">
+    <article class="skill-row" *ngFor="let group of groups.slice(0, 4)">
+      <h3>{{ (group.title === 'DevOps e infraestructura' ? 'DevOps' : group.title) | translate }}</h3>
+      <ul class="skill-list"><li *ngFor="let tech of previewTechnologies(group)"><app-technology-icon [technology]="tech"></app-technology-icon>{{ tech | translate }}</li></ul>
+    </article>
+  </div>
+  <details class="more-skills"><summary><span class="summary-label show-more">{{ 'Ver más' | translate }}</span><span class="summary-label show-less">{{ 'Ver menos' | translate }}</span><span class="sr-only"> {{ 'Habilidades técnicas' | translate }}</span><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg></summary>
+    <p class="scope-detail">{{ 'Experiencia profesional salvo donde se indica; los proyectos personales y conocimientos básicos se distinguen en cada nota. FastAPI y Rust: proyectos personales. AWS: conocimientos básicos.' | translate }}</p>
+    <div class="additional-groups"><section *ngFor="let group of groups"><h3>{{ group.title | translate }}</h3><ul class="full-list"><li *ngFor="let tech of group.technologies"><app-technology-icon [technology]="tech"></app-technology-icon>{{ tech | translate }}</li></ul><p *ngIf="group.note">{{ group.note | translate }}</p></section></div>
+  </details>
+</div>

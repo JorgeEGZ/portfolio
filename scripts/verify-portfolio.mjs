@@ -1,0 +1,14 @@
+import { readFileSync, existsSync } from 'node:fs';
+import assert from 'node:assert/strict';
+const read = p => readFileSync(p, 'utf8');
+const service = read('src/app/services/portfolio.service.ts');
+for (const name of ['HabitFlow', 'Project Shell', 'Proxmox VE', 'CodeConnections']) assert.ok(service.includes(name), name);
+for (const stale of ['Task Manager', 'Sistema de Parqueaderos', '60%', 'Bedrock']) assert.ok(!service.includes(stale), stale);
+const index = read('src/index.html');
+assert.ok(index.includes('Jorge Gallo | Full Stack Developer'));
+assert.ok(!index.includes('Juan Pérez'));
+assert.ok(read('src/app/app.component.html').includes('app-about'));
+assert.ok(read('src/styles.scss').includes('prefers-reduced-motion'));
+assert.ok(read('src/app/components/contact/contact.component.html').includes('cliente de correo'));
+assert.ok(existsSync('src/favicon.ico'));
+console.log('Portfolio structural checks passed (not browser or delivery tests).');

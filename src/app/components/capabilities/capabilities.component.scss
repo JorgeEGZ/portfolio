@@ -1,0 +1,18 @@
+:host { display: block; min-width: 0; }
+.container { width: 100%; }
+.supplemental > summary { cursor: pointer; list-style: none; min-height: 58px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
+.supplemental > summary::-webkit-details-marker { display: none; }
+.module-label { width: 100%; margin: 0; }
+.summary-title { margin: 0; color: var(--text); font: 700 clamp(16px, 1.5vw, 20px)/1.3 var(--font-mono); }
+.summary-hint { margin-left: auto; color: var(--accent); font: 12px/1.5 var(--font-mono); }
+.capability-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.capability { min-width: 0; padding: 10px 12px; }
+.kicker { font-size: 10px; }
+h3 { font: 600 13px/1.35 var(--font-mono); margin: 3px 0; }
+p { font-size: 12px; line-height: 1.4; margin: 0 0 6px; }
+.category { font: 10px var(--font-mono); color: var(--success); }
+.category.exploration { color: var(--warning); }
+@media (max-width: 450px) { .capability-grid { grid-template-columns: 1fr; } }
+
+.disclosure-symbol::before { content: "+"; }
+.supplemental[open] .disclosure-symbol::before { content: "−"; }

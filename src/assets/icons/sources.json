@@ -1,0 +1,167 @@
+[
+  {
+    "path": "src/assets/icons/technology/angular.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/angular/angular-original.svg",
+    "sha256": "9666f86466e1175ba5e0c685fb423123e93a544732fd7b241e92a192cbb613ab"
+  },
+  {
+    "path": "src/assets/icons/technology/typescript.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/typescript/typescript-original.svg",
+    "sha256": "c9191199f4049920c2fc19035b8a6664f37f4689fcd9e8434e786097e78863f0"
+  },
+  {
+    "path": "src/assets/icons/technology/javascript.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/javascript/javascript-original.svg",
+    "sha256": "0656ff65fc8eeacda5c78d7f9ffe91ec1eb919db64f56e0b7dcd460af4bbd36c"
+  },
+  {
+    "path": "src/assets/icons/technology/html5.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/html5/html5-original.svg",
+    "sha256": "34826e5b3315daadf4fa15f723a3c1d5ba4a89277bfd94e22ac4d7d3d54338c5"
+  },
+  {
+    "path": "src/assets/icons/technology/css3.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/css3/css3-original.svg",
+    "sha256": "36b7d94b657d571d3f94042acbf6a4c86a5301a222f83f4b4583ad2acf6e297d"
+  },
+  {
+    "path": "src/assets/icons/technology/tailwindcss.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/tailwindcss/tailwindcss-original.svg",
+    "sha256": "f8cec54589553807eb603bcaf4e056aa090196211698b056542e3cc62a2f3448"
+  },
+  {
+    "path": "src/assets/icons/technology/angularmaterial.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/angularmaterial/angularmaterial-original.svg",
+    "sha256": "db5b9d3cce92933091fe3b2839ed89f5ef232d792f87021dc0124e5ba5a6193d"
+  },
+  {
+    "path": "src/assets/icons/technology/bootstrap.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/bootstrap/bootstrap-original.svg",
+    "sha256": "016c324b3743e9be8dc2ca3a89bb5bd169d417f4f29fe5e731b16644abeb12cf"
+  },
+  {
+    "path": "src/assets/icons/technology/vuejs.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/vuejs/vuejs-original.svg",
+    "sha256": "4cc1153600c0845c645ac6c718c11d516d6899079a0dc406e3d62f68b1d02c49"
+  },
+  {
+    "path": "src/assets/icons/technology/python.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/python/python-original.svg",
+    "sha256": "71493b4a732f0532b3a03a7a95da3ee11a65766367c8303b901ffbe7bf91a3a2"
+  },
+  {
+    "path": "src/assets/icons/technology/django.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/django/django-plain.svg",
+    "sha256": "c3037ac285dd5f85ee148a151afb85e64b2a03b62c3affc178376d82ebff6a46"
+  },
+  {
+    "path": "src/assets/icons/technology/fastapi.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/fastapi/fastapi-original.svg",
+    "sha256": "7ef41f6a363b00ff595e6d0b933c025c92cbfae29dc1df24b2f6eb8b476ee486"
+  },
+  {
+    "path": "src/assets/icons/technology/php.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/php/php-original.svg",
+    "sha256": "f22619a19c99a123e4678d71826f65f223721a739631dff46de39827c9ee0633"
+  },
+  {
+    "path": "src/assets/icons/technology/rust.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/rust/rust-original.svg",
+    "sha256": "16c6c6a98e990944fc5e1cc64cc8fc7b8be3a662ec4ee7951b7995d2e52f5e12"
+  },
+  {
+    "path": "src/assets/icons/technology/postgresql.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/postgresql/postgresql-original.svg",
+    "sha256": "f220a436258ed014c512ba4f9c0de6b9e5c2c4b55331a0a29f8c7a1a12c36443"
+  },
+  {
+    "path": "src/assets/icons/technology/mysql.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/mysql/mysql-original.svg",
+    "sha256": "f73fa5d6b9da33fbf540ff96f5360c24b6d29d883ecfe6fcaecf89a8d3456067"
+  },
+  {
+    "path": "src/assets/icons/technology/sqlite.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/sqlite/sqlite-original.svg",
+    "sha256": "2b91c30887d3602479ba845cc012ef6ae577fba71eb96705a05b12e35d2c5e7e"
+  },
+  {
+    "path": "src/assets/icons/technology/docker.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/docker/docker-original.svg",
+    "sha256": "3fd830ea69431ed7a0b8d068cd5b34ad3f00a1a78195d50f13ff56713f2462e1"
+  },
+  {
+    "path": "src/assets/icons/technology/linux.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/linux/linux-original.svg",
+    "sha256": "cf50ae4a263c6142963fad3561f7cb0311d0d41cc6189eadfb34f81a8a36acb0"
+  },
+  {
+    "path": "src/assets/icons/technology/git.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/git/git-original.svg",
+    "sha256": "717a57ea97bf7e86de721dab3e68afac66332a10676d5c9abce4ae6a5a9c9983"
+  },
+  {
+    "path": "src/assets/icons/technology/github.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/github/github-original.svg",
+    "sha256": "45262793de6292206a895ed63593cdb1eaed82074173f7f4b5bdb3e427ca805a"
+  },
+  {
+    "path": "src/assets/icons/technology/gitlab.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/gitlab/gitlab-original.svg",
+    "sha256": "d057a46d414f4edcb7edf96976ef7b91c2b347a990e99685e48d38de737967b0"
+  },
+  {
+    "path": "src/assets/icons/technology/vscode.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/vscode/vscode-original.svg",
+    "sha256": "503d580c442a7071aae180d9b4766e312e4600bf0e9d842b30f56d0e614eceb8"
+  },
+  {
+    "path": "src/assets/icons/technology/postman.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/postman/postman-original.svg",
+    "sha256": "0b366c7a023328b0d95e8c90d9050519b8c31d206f8b34db17742488f72efccb"
+  },
+  {
+    "path": "src/assets/icons/technology/swagger.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/swagger/swagger-original.svg",
+    "sha256": "131cccbc020a496396df7856b7737f09fbe27e970dbd03e90401f4b86e408835"
+  },
+  {
+    "path": "src/assets/icons/technology/jira.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/jira/jira-original.svg",
+    "sha256": "e5010dd0056d130e32fa3d0dc589aa1288370b525b4123658ea6eb90f53ca1db"
+  },
+  {
+    "path": "src/assets/icons/social/github.svg",
+    "source": "https://raw.githubusercontent.com/twbs/icons/v1.13.1/icons/github.svg",
+    "source_sha256": "419c5de58f4bfeb06ed2e15e475965bd39cfb040d1c8627eed00bcba5f59ae96",
+    "sha256": "40656af12ce427fd92d005b02ce9825b5a5afcdabf89b7cb52339ced9efc3f46",
+    "transform": "Root currentColor replaced by fixed reference-aligned pale blue for self-contained img; geometry unchanged"
+  },
+  {
+    "path": "src/assets/icons/social/linkedin.svg",
+    "source": "https://raw.githubusercontent.com/twbs/icons/v1.13.1/icons/linkedin.svg",
+    "source_sha256": "ddcbb2735eea12f090ea0ee371d1b9a3462531dc11efd0e944adc2d38c71e2df",
+    "sha256": "15848fffac20de697ae7633127aa7d20a50f3977a7af6a631d797f91c7359860",
+    "transform": "Root currentColor replaced by fixed reference-aligned pale blue for self-contained img; geometry unchanged"
+  },
+  {
+    "path": "src/assets/icons/social/whatsapp.svg",
+    "source": "https://raw.githubusercontent.com/twbs/icons/v1.13.1/icons/whatsapp.svg",
+    "source_sha256": "dc1de80c69f87f91ff4570e40baf8ff824a6fb81e617a9e054c26907cd608647",
+    "sha256": "c2b6d42dee405c57f694cc3570df46d6f6acc329162794917871014b8000377c",
+    "transform": "Root currentColor replaced by fixed reference-aligned pale blue for self-contained img; geometry unchanged"
+  },
+  {
+    "path": "src/assets/icons/social/telephone.svg",
+    "source": "https://raw.githubusercontent.com/twbs/icons/v1.13.1/icons/telephone.svg",
+    "source_sha256": "00eb2fbe421d2c50a5cdabfa837a8e0dc45b65cf91c69fe5970fe5885aa52aa1",
+    "sha256": "7abd609d31fb827e5e7ab90c8f7f694c0976be427738c6796faecb83f9480257",
+    "transform": "Root currentColor replaced by fixed reference-aligned pale blue for self-contained img; geometry unchanged"
+  },
+  {
+    "path": "src/assets/icons/technology/proxmox.svg",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/proxmox/proxmox-original.svg",
+    "source_sha256": "949f4afc9bd7e166602e1d99bd667335d1db01bdbdd864152c082cd10d3b9695",
+    "sha256": "a00cd8c8756e8bcc6ea5f020c13cd86173c1f26def34326c2ae8f720c7e77590",
+    "transform": "Crop viewBox to emblem, excluding the wordmark; lighten dark emblem path for dark background; original path geometry unchanged"
+  }
+]

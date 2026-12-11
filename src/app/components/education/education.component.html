@@ -1,0 +1,12 @@
+<div class="container">
+  <span class="module-label">05 / EDUCATION</span>
+  <h2>{{ 'Formación académica' | translate }}</h2>
+  <div class="education-list">
+    <article class="panel" *ngFor="let program of programs">
+      <span class="kicker">{{ program.status | translate }}</span>
+      <h3>{{ program.title | translate }}</h3>
+      <p>{{ program.institution | translate }}</p>
+      <p>{{ program.progress | translate }}</p>
+    </article>
+  </div>
+</div>

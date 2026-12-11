@@ -1,0 +1,13 @@
+<div class="container capabilities">
+  <details class="supplemental" open>
+    <summary><span class="module-label">07 / SYSTEM CAPABILITIES</span><h2 class="summary-title">{{ 'Capacidades de ingeniería' | translate }}</h2><span class="summary-hint">{{ 'Explorar 6 áreas' | translate }} <span class="disclosure-symbol" aria-hidden="true"></span></span></summary>
+  <div class="capability-grid">
+    <article class="capability panel" *ngFor="let area of areas; let i = index" appReveal="up">
+      <span class="kicker">CAP_0{{ i + 1 }}</span>
+      <h3>{{ area.name | translate }}</h3>
+      <p>{{ area.detail | translate }}</p>
+      <span class="category" [class.exploration]="area.kind === 'Exploración'">{{ area.kind | translate }}</span>
+    </article>
+  </div>
+  </details>
+</div>

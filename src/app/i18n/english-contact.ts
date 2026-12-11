@@ -1,0 +1,28 @@
+// Canonical Spanish source keys; contact values are supplied by the view, never catalogued.
+export const CONTACT_ENGLISH: Readonly<Record<string, string>> = {
+  'Construyamos algo juntos': "Let's build something together",
+  'Construyamos algo juntos: abrir canales y formulario de correo': "Let's build something together: open contact channels and email form",
+  'Estoy abierto a nuevas oportunidades profesionales, proyectos de desarrollo de software y colaboraciones tecnológicas.': 'I am open to new professional opportunities, software development projects, and technology collaborations.',
+  'Modalidad remota de interés · Disponibilidad inmediata': 'Interested in remote work · Available immediately',
+  'Correo': 'Email', 'Teléfono y WhatsApp': 'Phone and WhatsApp', 'Llamar': 'Call',
+  'COMPOSITOR / CLIENTE DE CORREO': 'COMPOSER / EMAIL CLIENT',
+  'Preparar un correo': 'Prepare an email',
+  'Este formulario abre tu cliente de correo. No envía mensajes ni guarda tus datos en este sitio. Si no tenés un cliente configurado, copiá el correo que aparece en esta sección y escribí desde tu webmail.': 'This form opens your email client. It does not send messages or store your data on this site. If you do not have an email client configured, copy the email address shown in this section and write from your webmail.',
+  'Nombre (obligatorio)': 'Name (required)', 'Correo electrónico (obligatorio)': 'Email address (required)',
+  'Asunto (obligatorio)': 'Subject (required)', 'Mensaje (obligatorio)': 'Message (required)',
+  'Completá este campo con texto válido.': 'Complete this field with valid text.',
+  'Ingresá un correo electrónico válido.': 'Enter a valid email address.',
+  'Abriendo correo…': 'Opening email…', 'Abrir cliente de correo': 'Open email client',
+  'Revisá los campos: todos son obligatorios y deben contener texto válido.': 'Check the fields: all are required and must contain valid text.',
+  'Abriendo tu cliente de correo. El mensaje no se ha enviado desde este sitio: revisalo y envialo allí. Si no se abre, usá el enlace de correo.': 'Opening your email client. The message has not been sent from this site: review and send it there. If it does not open, use the email link.',
+  'Abrir mi correo →': 'Open my email →', 'Canales de contacto': 'Contact channels',
+  'GitHub, abrir perfil en una pestaña nueva': 'GitHub, open profile in a new tab',
+  'LinkedIn, abrir perfil en una pestaña nueva': 'LinkedIn, open profile in a new tab',
+  'WhatsApp, contactar al {phone} en una pestaña nueva': 'WhatsApp, contact {phone} in a new tab',
+  'Llamar al {phone}': 'Call {phone}',
+  'Nombre': 'Name', 'Email': 'Email',
+  'Navegación rápida': 'Quick navigation', 'Redes del pie de página': 'Footer social links',
+  'Inicio': 'Home', 'Perfil': 'Profile', 'Experiencia': 'Experience', 'Proyectos': 'Projects',
+  'Stack': 'Stack', 'Formación': 'Education', 'Contacto': 'Contact', 'Correo ↗': 'Email ↗',
+  'Full Stack Developer · Cali, Colombia': 'Full Stack Developer · Cali, Colombia'
+};
