@@ -58,7 +58,7 @@ describe('Technology sections locale presentation', () => {
       expect(host.querySelectorAll('.category').item(0).textContent).toBe(practice);
       expect(host.querySelectorAll('.category').item(5).textContent).toBe(exploration);
       expect(host.querySelectorAll('.capability p').item(5).textContent).toContain(language === 'en' ? 'concurrent systems' : 'sistemas concurrentes');
-      expect((host.querySelector('details') as HTMLDetailsElement).open).toBeTrue();
+      expect((host.querySelector('details') as HTMLDetailsElement).open).toBeFalse();
     }
   });
 

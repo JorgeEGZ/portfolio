@@ -67,7 +67,7 @@ describe('Reference icon and disclosure polish', () => {
       const fixture = TestBed.createComponent(component as typeof CapabilitiesComponent);
       fixture.detectChanges();
       const details = fixture.nativeElement.querySelector('details') as HTMLDetailsElement;
-      const initiallyOpen = name === 'capabilities';
+      const initiallyOpen = false;
       expect(details.open).toBe(initiallyOpen);
       expect(details.querySelectorAll('article').length).toBe(count);
       const symbol = details.querySelector('.disclosure-symbol') as HTMLElement;

@@ -15,7 +15,7 @@ describe('Homelab capabilities public disclosure', () => {
     fixture.detectChanges();
     const host = fixture.nativeElement as HTMLElement;
     const details = host.querySelector('details.supplemental') as HTMLDetailsElement;
-    expect(details.open).toBeTrue();
+    expect(details.open).toBeFalse();
     expect(host.querySelector('.summary-hint')?.textContent).toContain('Explorar 12 áreas');
     const cards = Array.from(host.querySelectorAll('.capability-grid article'));
     expect(cards.length).toBe(12);
@@ -39,9 +39,9 @@ describe('Homelab capabilities public disclosure', () => {
     });
     expect(cards[11].textContent).toContain('pruebas parciales de restauración; sin validación integral');
     details.querySelector('summary')!.click(); fixture.detectChanges();
-    expect(details.open).toBeFalse();
-    details.querySelector('summary')!.click(); fixture.detectChanges();
     expect(details.open).toBeTrue();
+    details.querySelector('summary')!.click(); fixture.detectChanges();
+    expect(details.open).toBeFalse();
   });
 
   it('translates six personal details and count across locales without resetting collapsed state', () => {
@@ -49,7 +49,7 @@ describe('Homelab capabilities public disclosure', () => {
     fixture.detectChanges();
     const host = fixture.nativeElement as HTMLElement;
     const details = host.querySelector('details') as HTMLDetailsElement;
-    details.querySelector('summary')!.click(); fixture.detectChanges();
+    expect(details.open).toBeFalse();
     const locale = TestBed.inject(LocaleService);
     locale.setLocale('en'); fixture.detectChanges();
     expect(details.open).toBeFalse();
