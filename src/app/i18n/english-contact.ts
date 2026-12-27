@@ -1,6 +1,7 @@
 // Canonical Spanish source keys; contact values are supplied by the view, never catalogued.
 export const CONTACT_ENGLISH: Readonly<Record<string, string>> = {
   'Construyamos algo juntos': "Let's build something together",
+  'Enviame un mensaje': 'Send me a message', 'Cerrar formulario de contacto': 'Close contact form',
   'Construyamos algo juntos: abrir canales y formulario de correo': "Let's build something together: open contact channels and email form",
   'Estoy abierto a nuevas oportunidades profesionales, proyectos de desarrollo de software y colaboraciones tecnológicas.': 'I am open to new professional opportunities, software development projects, and technology collaborations.',
   'Modalidad remota de interés · Disponibilidad inmediata': 'Interested in remote work · Available immediately',

@@ -36,46 +36,56 @@ describe('ContactComponent form integration', () => {
     return { fixture, form, type };
   }
 
-  it('opens the headline native composer while keeping direct channels available when closed', async () => {
+  it('keeps heading and channels visible around a closed composer and preserves native toggling', async () => {
     const { fixture } = await setup();
     const host = fixture.nativeElement as HTMLElement;
     const details = host.querySelector('details.contact-composer') as HTMLDetailsElement;
-    expect(host.querySelectorAll('details.contact-composer').length).toBe(1);
     const summary = details.querySelector('summary') as HTMLElement;
-    expect(summary.querySelector('h2')?.textContent?.trim()).toBe('Construyamos algo juntos');
-    expect(host.querySelectorAll('h2').length).toBe(1);
-    expect(details.open).toBeTrue();
     const channel = host.querySelector('.channel') as HTMLElement;
+    expect(host.querySelector('h2')?.textContent?.trim()).toBe('Construyamos algo juntos');
+    expect(host.querySelector('h2')?.closest('details')).toBeNull();
+    expect(details.open).toBeFalse();
+    expect(summary.textContent).toContain('Enviame un mensaje');
+    expect(summary.getAttribute('aria-expanded')).toBe('false');
+    expect(summary.querySelectorAll('svg').length).toBe(2);
     expect(channel.closest('details')).toBeNull();
-    expect(channel.querySelector('.location')?.textContent).toContain('Cali, Colombia');
-    expect(channel.querySelector('a[href="mailto:test@example.org"]')).toBeTruthy();
-    for (const href of Object.values(contactInfo.socialLinks)) {
-      expect(channel.querySelector(`a[href="${href}"]`)).toBeTruthy();
+    expect(channel.textContent).toContain('Disponibilidad inmediata');
+    expect(channel.textContent).toContain(contactInfo.email);
+    expect(channel.textContent).toContain(contactInfo.phone);
+    expect(channel.textContent).toContain('Cali, Colombia');
+    for (const href of [`mailto:${contactInfo.email}`, `tel:${contactInfo.phone.replaceAll(' ', '')}`, ...Object.values(contactInfo.socialLinks)]) {
+      expect(host.querySelector(`a[href="${href}"]`)).toBeTruthy();
     }
     summary.focus();
     expect(document.activeElement).toBe(summary);
-    summary.click();
-    fixture.detectChanges();
-    expect(details.open).toBeFalse();
-    summary.click();
-    fixture.detectChanges();
+    summary.click(); await new Promise(resolve => setTimeout(resolve, 30)); fixture.detectChanges();
     expect(details.open).toBeTrue();
-    const metadata = details.querySelector('.channel-details') as HTMLElement;
-    expect(metadata.textContent).toContain('Modalidad remota de interés · Disponibilidad inmediata');
-    expect(metadata.textContent).toContain(contactInfo.email);
-    expect(metadata.textContent).toContain(contactInfo.phone);
-    for (const href of [`mailto:${contactInfo.email}`, `tel:${contactInfo.phone.replaceAll(' ', '')}`, ...Object.values(contactInfo.socialLinks)]) {
-      expect(metadata.querySelector(`a[href="${href}"]`)).toBeTruthy();
-    }
+    expect(summary.getAttribute('aria-expanded')).toBe('true');
+    expect(summary.textContent).toContain('Cerrar formulario de contacto');
+    expect(channel.querySelector('.contact-links')).toBeTruthy();
     for (const id of ['name', 'email', 'subject', 'message']) {
-      expect(details.querySelector(`label[for="${id}"]`)?.textContent?.trim()).toBeTruthy();
+      expect(details.querySelector(`label[for="${id}"]`)).toBeTruthy();
       expect(details.querySelector(`#${id}`)).toBeTruthy();
     }
-    expect(details.querySelector('button[type="submit"]')).toBeTruthy();
-    summary.click();
-    fixture.detectChanges();
+    summary.click(); await new Promise(resolve => setTimeout(resolve, 30)); fixture.detectChanges();
     expect(details.open).toBeFalse();
+    expect(summary.getAttribute('aria-expanded')).toBe('false');
     expect(channel.querySelector('a[href="mailto:test@example.org"]')).toBeTruthy();
+  });
+
+  it('retains typed fields across native close/reopen and locale switches', async () => {
+    const { fixture, type } = await setup();
+    const details = fixture.nativeElement.querySelector('details.contact-composer') as HTMLDetailsElement;
+    const summary = details.querySelector('summary')!;
+    summary.click(); await new Promise(resolve => setTimeout(resolve, 30)); fixture.detectChanges();
+    type('name', 'Ada'); type('message', 'Hola');
+    summary.click(); await new Promise(resolve => setTimeout(resolve, 30)); fixture.detectChanges();
+    TestBed.inject(LocaleService).setLocale('en'); fixture.detectChanges();
+    expect(summary.textContent).toContain('Send me a message');
+    summary.click(); await new Promise(resolve => setTimeout(resolve, 30)); fixture.detectChanges();
+    expect(summary.textContent).toContain('Close contact form');
+    expect((details.querySelector('#name') as HTMLInputElement).value).toBe('Ada');
+    expect((details.querySelector('#message') as HTMLTextAreaElement).value).toBe('Hola');
   });
 
   it('shows required errors after an empty submit without attempting to open email', async () => {

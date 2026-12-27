@@ -6,6 +6,7 @@ import { LocaleService } from '../../i18n/locale.service';
 export class ContactComponent implements OnDestroy {
     readonly contactInfo = this.portfolio.getContactInfo();
     formData = { name: '', email: '', subject: '', message: '' };
+    contactOpen = false;
     opening = false;
     feedback = '';
     private timer?: ReturnType<typeof setTimeout>;

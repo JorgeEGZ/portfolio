@@ -18,17 +18,17 @@ describe('Requested summary controls and copy', () => {
     return fixture;
   }
 
-  it('opens Construyamos algo juntos initially and retains native close/reopen and the form', () => {
+  it('keeps contact heading visible and form mounted across native open/close', () => {
     const fixture = mount(ContactComponent);
     const details = fixture.nativeElement.querySelector('.contact-composer') as HTMLDetailsElement;
     const summary = details.querySelector('summary')!;
-    expect(summary.innerText).toContain('Construyamos algo juntos');
-    expect(details.open).toBeTrue();
+    expect(fixture.nativeElement.querySelector('h2').innerText).toContain('Construyamos algo juntos');
+    expect(details.open).toBeFalse();
     expect(details.querySelector('form')).not.toBeNull();
     summary.click();
-    expect(details.open).toBeFalse();
-    summary.click();
     expect(details.open).toBeTrue();
+    summary.click();
+    expect(details.open).toBeFalse();
   });
 
   it('shows both full academic records without a disclosure', () => {

@@ -46,11 +46,11 @@ describe('Contact and footer public locale behavior', () => {
     input.value = ' Zoë +? '; input.dispatchEvent(new Event('input', { bubbles: true }));
     input.dispatchEvent(new Event('blur')); f.detectChanges();
     (host.querySelector('button[type=submit]') as HTMLButtonElement).click(); f.detectChanges();
-    expect(details.open).toBeTrue();
+    expect(details.open).toBeFalse();
     details.querySelector('summary')!.click(); f.detectChanges();
-    expect(details.open).toBeFalse();
+    expect(details.open).toBeTrue();
     locales.setLocale('es'); f.detectChanges();
-    expect(details.open).toBeFalse();
+    expect(details.open).toBeTrue();
     expect(input.value).toBe(' Zoë +? ');
     expect(input.classList.contains('ng-touched')).toBeTrue();
     expect(host.querySelector('[role=status]')?.textContent).toContain('Revisá los campos');
@@ -58,7 +58,7 @@ describe('Contact and footer public locale behavior', () => {
     expect(host.querySelector('[role=status]')?.textContent).toContain('Check the fields');
     expect(input.value).toBe(' Zoë +? ');
     details.querySelector('summary')!.click(); f.detectChanges();
-    expect(details.open).toBeTrue();
+    expect(details.open).toBeFalse();
     f.destroy();
   });
 

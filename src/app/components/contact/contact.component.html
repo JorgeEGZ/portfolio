@@ -1,16 +1,25 @@
 <div class="container">
   <p class="module-label">08 / CONTACT</p>
   <div class="contact-layout">
-    <details class="contact-composer" open>
-      <summary [attr.aria-label]="'Construyamos algo juntos: abrir canales y formulario de correo' | translate"><h2>{{ "Construyamos algo juntos" | translate }}<svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg></h2></summary>
+    <h2>{{ "Construyamos algo juntos" | translate }}</h2>
+    <div class="channel">
+      <p>{{ "Estoy abierto a nuevas oportunidades profesionales, proyectos de desarrollo de software y colaboraciones tecnológicas." | translate }}</p>
       <div class="channel-details">
-        <p>{{ "Estoy abierto a nuevas oportunidades profesionales, proyectos de desarrollo de software y colaboraciones tecnológicas." | translate }}</p>
-        <p>{{ contactInfo.location }}</p>
+        <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-13a7 7 0 0 0-14 0c0 6.9 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg>{{ contactInfo.location }}</p>
         <p>{{ "Modalidad remota de interés · Disponibilidad inmediata" | translate }}</p>
         <p>{{ "Correo" | translate }}: <a [href]="'mailto:' + contactInfo.email">{{ contactInfo.email }}</a></p>
         <p>{{ "Teléfono y WhatsApp" | translate }}: {{ contactInfo.phone }}</p>
-        <p><a [href]="contactInfo.socialLinks.github" target="_blank" rel="noopener noreferrer">GitHub ↗</a> · <a [href]="contactInfo.socialLinks.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a> · <a [href]="contactInfo.socialLinks.whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a> · <a [href]="'tel:' + contactInfo.phone.replaceAll(' ', '')">{{ "Llamar" | translate }}</a></p>
       </div>
+      <nav class="contact-links" [attr.aria-label]="'Canales de contacto' | translate">
+        <a [href]="contactInfo.socialLinks.github" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'GitHub, abrir perfil en una pestaña nueva' | translate"><img src="assets/icons/social/github.svg" width="24" height="24" alt="" aria-hidden="true"></a>
+        <a [href]="contactInfo.socialLinks.linkedin" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'LinkedIn, abrir perfil en una pestaña nueva' | translate"><img src="assets/icons/social/linkedin.svg" width="24" height="24" alt="" aria-hidden="true"></a>
+        <a [href]="contactInfo.socialLinks.whatsapp" target="_blank" rel="noopener noreferrer" [attr.aria-label]="('WhatsApp, contactar al {phone} en una pestaña nueva' | translate: { phone: contactInfo.phone })"><img src="assets/icons/social/whatsapp.svg" width="24" height="24" alt="" aria-hidden="true"></a>
+        <a [href]="'tel:' + contactInfo.phone.replaceAll(' ', '')" [attr.aria-label]="('Llamar al {phone}' | translate: { phone: contactInfo.phone })"><img src="assets/icons/social/telephone.svg" width="24" height="24" alt="" aria-hidden="true"></a>
+      </nav>
+    </div>
+    <details class="contact-composer" (toggle)="contactOpen = $any($event.target).open">
+      <summary [attr.aria-expanded]="contactOpen" aria-controls="contact-form-panel"><svg class="mail-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg><span>{{ (contactOpen ? 'Cerrar formulario de contacto' : 'Enviame un mensaje') | translate }}</span><svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg></summary>
+      <div id="contact-form-panel">
       <form #form="ngForm" (ngSubmit)="sendMessage(form)" class="contact-form panel" novalidate>
         <p class="kicker">{{ "COMPOSITOR / CLIENTE DE CORREO" | translate }}</p>
         <h3>{{ "Preparar un correo" | translate }}</h3>
@@ -38,17 +47,7 @@
         <button class="btn primary" type="submit" [disabled]="opening" [attr.aria-busy]="opening" aria-describedby="form-help">{{ (opening ? 'Abriendo correo…' : 'Abrir cliente de correo') | translate }}</button>
         <p role="status" aria-live="polite">{{ feedback | translate }}</p>
       </form>
+      </div>
     </details>
-    <div class="channel">
-      <p>{{ "Estoy abierto a nuevas oportunidades profesionales, proyectos de desarrollo de software y colaboraciones tecnológicas." | translate }}</p>
-      <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-13a7 7 0 0 0-14 0c0 6.9 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg>{{ contactInfo.location }}</p>
-      <a class="btn primary" [href]="'mailto:' + contactInfo.email">{{ "Abrir mi correo →" | translate }}</a>
-      <nav class="contact-links" [attr.aria-label]="'Canales de contacto' | translate">
-        <a [href]="contactInfo.socialLinks.github" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'GitHub, abrir perfil en una pestaña nueva' | translate"><img src="assets/icons/social/github.svg" width="24" height="24" alt="" aria-hidden="true"></a>
-        <a [href]="contactInfo.socialLinks.linkedin" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'LinkedIn, abrir perfil en una pestaña nueva' | translate"><img src="assets/icons/social/linkedin.svg" width="24" height="24" alt="" aria-hidden="true"></a>
-        <a [href]="contactInfo.socialLinks.whatsapp" target="_blank" rel="noopener noreferrer" [attr.aria-label]="('WhatsApp, contactar al {phone} en una pestaña nueva' | translate: { phone: contactInfo.phone })"><img src="assets/icons/social/whatsapp.svg" width="24" height="24" alt="" aria-hidden="true"></a>
-        <a [href]="'tel:' + contactInfo.phone.replaceAll(' ', '')" [attr.aria-label]="('Llamar al {phone}' | translate: { phone: contactInfo.phone })"><img src="assets/icons/social/telephone.svg" width="24" height="24" alt="" aria-hidden="true"></a>
-      </nav>
-    </div>
   </div>
 </div>

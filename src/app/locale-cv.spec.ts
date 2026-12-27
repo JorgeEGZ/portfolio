@@ -47,6 +47,8 @@ describe('English/Spanish portfolio and supplied CV downloads', () => {
     const skills = host.querySelector('#skills details') as HTMLDetailsElement;
     skills.querySelector('summary')!.click();
     const contact = host.querySelector('.contact-composer') as HTMLDetailsElement;
+    expect(contact.open).toBeFalse();
+    contact.querySelector('summary')!.click();
     for (const locale of ['es', 'en']) {
       select.value = locale;
       select.dispatchEvent(new Event('change', { bubbles: true }));
