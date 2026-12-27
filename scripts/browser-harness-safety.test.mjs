@@ -4,6 +4,8 @@ import { EventEmitter } from 'node:events';
 import { mkdtempSync, readdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { Script } from 'node:vm';
+import ts from 'typescript';
 import { validateProfile, validateSocket, edgeArguments, createHarness, allowedArtifact, selectUrl, selectPhase } from './browser-harness-server.mjs';
 
 test('audit phases preserve the default and reject unknown values without a browser',()=>{
@@ -77,6 +79,49 @@ test('locale observer permits a stable canonical title but retains translated pr
  assert.match(same, /b\.metadata\.ogLocale===a\.metadata\.ogLocale/);
  assert.doesNotMatch(same, /b\.metadata\.title===a\.metadata\.title/);
 });
+test('static Runtime.evaluate expressions compile as JavaScript without executing the DOM', () => {
+ const client = readFileSync(new URL('./browser-harness-client.js', import.meta.url), 'utf8');
+ const source = ts.createSourceFile('browser-harness-client.js',client,ts.ScriptTarget.Latest,true,ts.ScriptKind.JS);
+ let checked = 0;
+ const walk = node => {
+  if (ts.isCallExpression(node) && node.expression.getText(source)==='evaluate' && node.arguments.length && ts.isNoSubstitutionTemplateLiteral(node.arguments[0])) {
+   const expression = node.arguments[0].text;
+   assert.doesNotThrow(() => new Script(expression), `Runtime.evaluate expression near source line ${source.getLineAndCharacterOfPosition(node.getStart(source)).line+1}`);
+   checked++;
+  }
+  ts.forEachChild(node,walk);
+ };
+ walk(source);
+ assert.ok(checked >= 30, `Expected static DOM projections, found ${checked}`);
+});
+test('three stable project IDs, nine-layer and bilingual observations retain legacy captures (source-only; no browser)', () => {
+ const client = readFileSync(new URL('./browser-harness-client.js', import.meta.url), 'utf8');
+ assert.match(client, /article\.technical-file\[data-project-id\]/);
+ assert.match(client, /for \(const id of \['homelab','shell','habitflow'\]\)/);
+ assert.match(client, /orderedIds:cards\.map\(e=>e\.dataset\.projectId\)/);
+ assert.match(client, /layers:list\('\.diagram-layer'\)/);
+ assert.match(client, /cardTech:list\('\.file-meta \.tags span'\)/);
+ assert.match(client, /siblingsClosed:after\.filter/);
+ assert.match(client, /await key\('Enter','Enter',13\); await frame\(\);\s*const after = await projectLayout/);
+ assert.match(client, /records\.locale\.formTransitions\.push\(transition\)/);
+ assert.match(client, /transition\.personal = await personalSnapshot\(\)/);
+ assert.match(client, /records\.functional\.projectMotion\.reduced = await evaluate\(projectMotion\)/);
+ assert.match(client, /for \(const name of \['habitflow','shell'\]\)/);
+ assert.match(client, /portfolio-\$\{name\}-active\.png/);
+ assert.match(client, /records\.status = 'CAPTURED_UNASSESSED'/);
+});
+test('conceptual connector observation requires real pseudo-element animation progress and offscreen/reduced suppression (source-only)', () => {
+ const client = readFileSync(new URL('./browser-harness-client.js', import.meta.url), 'utf8');
+ assert.match(client, /getComputedStyle\(e,'::after'\)/);
+ assert.match(client, /getAnimations\(\{subtree:true\}\)/);
+ assert.match(client, /a\.animationName\?\.includes\('connector-flow'\)&&a\.effect\?\.pseudoElement==='::after'/);
+ assert.match(client, /advancedConnectors\[i\]\.time>c\.time/);
+ assert.match(client, /normalConnectors\.length !== 8/);
+ assert.match(client, /projectMotion\.desktop\.offscreen\.connectors\.some/);
+ assert.match(client, /\[motion\.onscreen,motion\.reduced,motion\.desktopReduced\]\.some/);
+ assert.match(client, /motion\.desktop\.homelab\.animations\.filter\(a=>a\.project==='homelab'/);
+});
+
 test('mocked spawn only: no executable starts even on successful configuration', t => {
  const root = scratch(t), profile = mkdtempSync(join(root, 'edge-command-audit-'));
  let spawned = 0;

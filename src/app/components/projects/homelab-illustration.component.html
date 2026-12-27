@@ -1,0 +1,5 @@
+<figure class="homelab-figure" [attr.aria-label]="'Arquitectura conceptual del Homelab; capas ilustrativas, no topología real ni telemetría en vivo.' | translate">
+  <div class="diagram-heading"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="5" width="36" height="38" rx="3"/><path d="M6 18h36M6 30h36M13 12h4M13 24h4M13 36h4M25 37h10"/></svg><span>{{ 'Arquitectura conceptual · Sin conexión en vivo' | translate }}</span></div>
+  <div class="diagram-layers"><div class="diagram-layer" *ngFor="let layer of layers; let i = index"><span class="layer-number">{{ (i + 1).toString().padStart(2, '0') }}</span><div><strong>{{ layer.title | translate }}</strong><span class="layer-technologies"><ng-container *ngFor="let technology of layer.technologies; let last = last">{{ technology | translate }}<ng-container *ngIf="!last"> · </ng-container></ng-container></span></div></div></div>
+  <figcaption>{{ 'Diagrama conceptual: no muestra la topología real ni mediciones de servicios.' | translate }}</figcaption>
+</figure>

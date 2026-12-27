@@ -44,14 +44,14 @@ describe('Clearly separated skill categories', () => {
     fixture.destroy();
   });
 
-  it('clearly bounds all six detailed categories while preserving qualifications and the native control', () => {
+  it('clearly bounds all twelve detailed categories while preserving qualifications and the native control', () => {
     const fixture = TestBed.createComponent(SkillsComponent);
     fixture.detectChanges();
     const details = fixture.nativeElement.querySelector('details') as HTMLDetailsElement;
     details.querySelector('summary')!.click();
     fixture.detectChanges();
     expect(details.open).toBeTrue();
-    expectCategoryCards(Array.from(details.querySelectorAll('.additional-groups > section')), 6);
+    expectCategoryCards(Array.from(details.querySelectorAll('.additional-groups > section')), 12);
     expect(details.textContent).toContain('AWS: conocimientos básicos');
     expect(details.textContent).toContain('FastAPI y Rust: proyectos personales');
     expect(details.textContent).toContain('Docker Compose');

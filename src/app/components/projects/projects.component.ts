@@ -4,4 +4,5 @@ import { PortfolioService } from '../../services/portfolio.service';
 export class ProjectsComponent {
     constructor(private portfolio: PortfolioService) { }
     readonly projects = this.portfolio.getProjects();
+    projectOpen: Record<string, boolean> = {};
 }

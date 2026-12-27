@@ -44,20 +44,24 @@ describe('Requested summary controls and copy', () => {
     expect(host.innerText).not.toContain('Ver menos');
   });
 
-  it('changes each project label to Ver menos only while that project is expanded', () => {
+  it('changes each project action to Ocultar detalles del proyecto only while expanded', async () => {
     const fixture = mount(ProjectsComponent);
     const details = Array.from(fixture.nativeElement.querySelectorAll('details')) as HTMLDetailsElement[];
+    expect(details.length).toBe(3);
     for (const [index, disclosure] of details.entries()) {
       const summary = disclosure.querySelector('summary')!;
-      expect(summary.innerText).toContain('Ver detalles de');
+      expect(summary.innerText).toContain('Ver detalles del proyecto');
+      expect(summary.getAttribute('aria-label')).toContain(fixture.componentInstance.projects[index].title);
       expect(summary.innerText).not.toContain('Ver menos');
-      summary.click();
+      summary.click(); await new Promise(resolve => setTimeout(resolve, 30)); fixture.detectChanges();
       expect(disclosure.open).toBeTrue();
-      expect(summary.innerText).toContain('Ver menos');
-      expect(summary.innerText).not.toContain('Ver detalles de');
-      expect(details[1 - index].open).toBeFalse();
-      summary.click();
-      expect(summary.innerText).toContain('Ver detalles de');
+      expect(summary.innerText).toContain('Ocultar detalles del proyecto');
+      expect(summary.innerText).not.toContain('Ver detalles del proyecto');
+      details.forEach((other, otherIndex) => {
+        if (otherIndex !== index) expect(other.open).toBeFalse();
+      });
+      summary.click(); await new Promise(resolve => setTimeout(resolve, 30)); fixture.detectChanges();
+      expect(summary.innerText).toContain('Ver detalles del proyecto');
     }
   });
 
@@ -65,8 +69,9 @@ describe('Requested summary controls and copy', () => {
     const fixture = mount(ProjectsComponent);
     const host = fixture.nativeElement as HTMLElement;
     const cards = Array.from(host.querySelectorAll('.technical-file'));
-    expect(cards.length).toBe(2);
-    cards.forEach(card => {
+    expect(cards.length).toBe(3);
+    const legacyCards = ['shell', 'habitflow'].map(id => host.querySelector(`[data-project-id="${id}"]`)!);
+    legacyCards.forEach(card => {
       const details = card.querySelector('details')!;
       details.querySelector('summary')!.click();
       expect(details.innerText).not.toContain('Implementación pendiente de verificación; los elementos de alcance no representan entregas completadas.');

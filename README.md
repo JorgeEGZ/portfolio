@@ -26,7 +26,7 @@ node --test scripts/maqueta2.test.mjs scripts/command-center.test.mjs scripts/co
 
 ## Portfolio behavior
 
-The dashboard provides profile, experience, projects, education, technologies, capabilities and contact sections with desktop sidebar and mobile navigation. Project and skill details can be expanded. Motion respects reduced-motion preferences; content remains accessible without entrance animations.
+The dashboard provides profile, experience, projects, education, technologies, capabilities and contact sections with desktop sidebar and mobile navigation. Personal projects feature Homelab Infrastructure first, followed by Project Shell and HabitFlow. The English/Spanish Homelab presentation describes repurposed hardware, implemented self-hosted services and separately labeled planned improvements; its architecture diagram is conceptual, with no live connection or private endpoints. Technical Skills and Engineering Capabilities distinguish personal-project practice from professional experience. Project and skill details can be expanded. Motion respects reduced-motion preferences; content remains accessible without entrance animations.
 
 The selected language determines which local PDF is offered from `src/assets/cv/`. Contact opens the visitor's email client through `mailto:`; there is no backend, stored submission or delivery confirmation. Project illustrations are conceptual rather than live product telemetry.
 

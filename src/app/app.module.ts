@@ -12,6 +12,7 @@ import { HeroComponent } from './components/hero/hero.component';
 import { AboutComponent } from './components/about/about.component';
 import { SkillsComponent } from './components/skills/skills.component';
 import { ProjectsComponent } from './components/projects/projects.component';
+import { HomelabIllustrationComponent } from './components/projects/homelab-illustration.component';
 import { ExperienceComponent } from './components/experience/experience.component';
 import { ContactComponent } from './components/contact/contact.component';
 import { FooterComponent } from './components/footer/footer.component';
@@ -20,7 +21,7 @@ import { CapabilitiesComponent } from './components/capabilities/capabilities.co
 import { RevealDirective } from './directives/reveal.directive';
 import { TypewriterDirective } from './directives/typewriter.directive';
 @NgModule({
-  declarations: [AppComponent,HeaderComponent,HeroComponent,AboutComponent,SkillsComponent,ProjectsComponent,ExperienceComponent,ContactComponent,FooterComponent,EducationComponent,CapabilitiesComponent,RevealDirective,TypewriterDirective],
+  declarations: [AppComponent,HeaderComponent,HeroComponent,AboutComponent,SkillsComponent,ProjectsComponent,HomelabIllustrationComponent,ExperienceComponent,ContactComponent,FooterComponent,EducationComponent,CapabilitiesComponent,RevealDirective,TypewriterDirective],
   imports: [TechnologyIconComponent,TranslatePipe,LanguageSwitcherComponent,BrowserModule,AppRoutingModule,BrowserAnimationsModule,FormsModule],
   providers: [], bootstrap: [AppComponent]
 })

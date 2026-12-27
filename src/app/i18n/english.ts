@@ -1,11 +1,21 @@
+import { HOMELAB_PROJECT_ENGLISH } from './english-homelab-projects';
+import { HOMELAB_SKILLS_ENGLISH } from './english-homelab-skills';
 import { SHELL_ENGLISH } from './english-shell';
 import { CONTACT_ENGLISH } from './english-contact';
 
 // Keys are canonical Spanish source strings; Spanish remains the identity mapping.
 // Names and technology identifiers stay canonical unless a factual qualifier needs translation.
 export const ENGLISH_TRANSLATIONS: Readonly<Record<string, string>> = {
+  ...HOMELAB_PROJECT_ENGLISH,
+  ...HOMELAB_SKILLS_ENGLISH,
   ...SHELL_ENGLISH,
   ...CONTACT_ENGLISH,
+  'Administración de sistemas': 'Systems Administration',
+  'Infraestructura y DevOps': 'Infrastructure & DevOps',
+  'Redes': 'Networking',
+  'Monitorización y observabilidad': 'Monitoring & Observability',
+  'Seguridad': 'Security',
+  'Backups y recuperación': 'Backup & Recovery',
   'Idioma': 'Language',
   'Construyendo soluciones con tecnología.': 'Building solutions with technology.',
   'Ver más': 'Show more', 'Ver menos': 'Show less',

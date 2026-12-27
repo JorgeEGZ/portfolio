@@ -34,8 +34,11 @@ test('native reusable motion directives are wired without adding packages',()=>{
 });
 test('original project modules have technical IDs and truthful conceptual labels',()=>{
  const projects=read('src/app/components/projects/projects.component.html');
- assert.ok(projects.includes('PRJ_001'));
- assert.ok(projects.includes('PRJ_002'));
+ assert.match(projects, /project\.infrastructure!\.code/);
+ assert.match(projects, /project\.id === 'shell' \? 'PRJ_002' : 'PRJ_003'/);
+ const data=read('src/app/data/homelab.data.ts');
+ assert.ok(data.includes('PRJ_001'));
+ assert.ok(projects.includes('[attr.data-project-id]="project.id"'));
  assert.match(projects,/conceptual/i);
  assert.match(projects,/experimental/i);
 });

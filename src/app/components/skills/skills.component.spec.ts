@@ -25,7 +25,7 @@ describe('SkillsComponent full stack disclosure', () => {
     fixture.detectChanges();
     const host = fixture.nativeElement as HTMLElement;
     const groups = TestBed.inject(PortfolioService).getSkills();
-    expect(groups.length).toBe(6);
+    expect(groups.length).toBe(12);
     const details = host.querySelector('details.more-skills') as HTMLDetailsElement;
     expect(host.querySelectorAll('details.more-skills').length).toBe(1);
     const summary = details.querySelector('summary') as HTMLElement;
@@ -45,7 +45,7 @@ describe('SkillsComponent full stack disclosure', () => {
     fixture.detectChanges();
     expect(details.open).toBeTrue();
     const fullGroups = Array.from(details.querySelectorAll('.additional-groups section'));
-    expect(fullGroups.length).toBe(6);
+    expect(fullGroups.length).toBe(12);
     groups.forEach((group, index) => {
       expect(fullGroups[index].querySelector('h3')?.textContent?.trim()).toBe(group.title);
       const items = Array.from(fullGroups[index].querySelectorAll('li')).map(item => item.textContent?.trim());

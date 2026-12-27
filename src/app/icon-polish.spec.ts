@@ -61,7 +61,7 @@ describe('Reference icon and disclosure polish', () => {
   });
 
   for (const [name, component, count] of [
-    ['capabilities', CapabilitiesComponent, 6]
+    ['capabilities', CapabilitiesComponent, 12]
   ] as const) {
     it(`${name} retains complete cards and its current native disclosure default`, () => {
       const fixture = TestBed.createComponent(component as typeof CapabilitiesComponent);

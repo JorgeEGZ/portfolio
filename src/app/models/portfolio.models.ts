@@ -1,3 +1,13 @@
+export interface InfrastructureDetails {
+    code: string;
+    startedAt: string;
+    overview: string[];
+    hardware: { label: string; value: string }[];
+    components: { title: string; technologies: string[]; notes: string[] }[];
+    features: string[];
+    planned: string[];
+    layers: { title: string; technologies: string[] }[];
+}
 export interface Project {
     id: string;
     title: string;
@@ -8,6 +18,7 @@ export interface Project {
     scope: string[];
     technologies: string[];
     highlights: string;
+    infrastructure?: InfrastructureDetails;
 }
 export interface Experience {
     position: string;

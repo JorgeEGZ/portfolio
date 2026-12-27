@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { HOMELAB_CAPABILITIES } from '../../data/homelab.data';
 @Component({selector:'app-capabilities',templateUrl:'./capabilities.component.html',styleUrls:['./capabilities.component.scss']})
 export class CapabilitiesComponent {
   readonly areas=[
@@ -7,6 +8,7 @@ export class CapabilitiesComponent {
     {name:'Infrastructure & DevOps',kind:'Práctica profesional',detail:'Administración de infraestructura y automatización de flujos de desarrollo.'},
     {name:'Software Automation',kind:'Práctica profesional',detail:'Automatización de procesos para reducir tareas manuales repetitivas.'},
     {name:'Software Engineering',kind:'Práctica profesional',detail:'Diseño de soluciones mantenibles con atención a la arquitectura y calidad del código.'},
-    {name:'Concurrent Systems Exploration',kind:'Exploración',detail:'Interés y aprendizaje en coordinación de procesos y sistemas concurrentes.'}
+    {name:'Concurrent Systems Exploration',kind:'Exploración',detail:'Interés y aprendizaje en coordinación de procesos y sistemas concurrentes.'},
+    ...HOMELAB_CAPABILITIES
   ] as const;
 }

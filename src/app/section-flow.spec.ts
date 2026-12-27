@@ -56,18 +56,20 @@ describe('Requested section flow and personal project details', () => {
     const host = fixture.nativeElement as HTMLElement;
     const cards = Array.from(host.querySelectorAll('.technical-file')) as HTMLElement[];
     const details = Array.from(host.querySelectorAll('details')) as HTMLDetailsElement[];
-    expect(getComputedStyle(host.querySelector('.technical-files')!).alignItems).toBe('start');
+    expect(getComputedStyle(host.querySelector('.technical-files')!).alignItems).toBe('stretch');
+    expect(cards[1].getBoundingClientRect().height).toBeCloseTo(cards[2].getBoundingClientRect().height, 1);
     const otherHeight = cards[1].getBoundingClientRect().height;
     details[0].querySelector('summary')!.click();
     fixture.detectChanges();
     expect(details[0].open).toBeTrue();
     expect(details[1].open).toBeFalse();
+    expect(getComputedStyle(host.querySelector('.technical-files')!).alignItems).toBe('start');
     expect(cards[1].getBoundingClientRect().height).toBeCloseTo(otherHeight, 1);
   });
 
   it('presents complete project detail groups in a readable single-column flow', () => {
     const fixture = mount(ProjectsComponent);
-    const details = fixture.nativeElement.querySelector('details') as HTMLDetailsElement;
+    const details = fixture.nativeElement.querySelector('[data-project-id="shell"] details') as HTMLDetailsElement;
     details.querySelector('summary')!.click();
     fixture.detectChanges();
     const grid = details.querySelector('.detail-grid') as HTMLElement;

@@ -1,9 +1,11 @@
 import { Injectable } from '@angular/core';
 import { Project, Experience, SkillGroup, ContactInfo } from '../models/portfolio.models';
+import { HOMELAB_PROJECT, HOMELAB_SKILL_GROUPS } from '../data/homelab.data';
 @Injectable({ providedIn: 'root' })
 export class PortfolioService {
     getProjects(): Project[] {
         return [
+            HOMELAB_PROJECT,
             {
                 "id": "habitflow",
                 "title": "HabitFlow",
@@ -56,7 +58,7 @@ export class PortfolioService {
                 ],
                 "highlights": "Sistemas concurrentes · Arquitectura de software · Persistencia · Coordinación de agentes · Tolerancia a fallos"
             }
-        ];
+        ].sort((a, b) => ['homelab', 'shell', 'habitflow'].indexOf(a.id) - ['homelab', 'shell', 'habitflow'].indexOf(b.id));
     }
     getExperience(): Experience[] {
         return [
@@ -226,7 +228,8 @@ export class PortfolioService {
                     "Desarrollo asistido por IA"
                 ],
                 "note": "Agentes de IA y sistemas concurrentes: exploración personal."
-            }
+            },
+            ...HOMELAB_SKILL_GROUPS
         ];
     }
     getContactInfo(): ContactInfo {

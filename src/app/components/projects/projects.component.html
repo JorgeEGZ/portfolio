@@ -1,12 +1,40 @@
 <section class="container project-database" aria-labelledby="project-database-title">
   <header class="module-heading database-heading">
-    <span class="module-label">04 / PROJECT WORKSPACE</span>
+    <span class="module-label sr-only">04 / PROJECT WORKSPACE</span>
     <div class="heading-row"><h2 id="project-database-title">{{ 'Proyectos personales' | translate }}<span class="heading-dot">.</span></h2></div>
   </header>
   <div class="technical-files">
-    <article *ngFor="let project of projects" class="technical-file panel" [class.file-habit]="project.id === 'habitflow'" [class.file-shell]="project.id === 'shell'" appReveal="up" [attr.aria-labelledby]="'project-title-' + project.id">
+    <article *ngFor="let project of projects" class="technical-file panel" [attr.data-project-id]="project.id" [class.file-featured]="project.id === 'homelab'" [class.file-habit]="project.id === 'habitflow'" [class.file-shell]="project.id === 'shell'" appReveal="up" [attr.aria-labelledby]="'project-title-' + project.id">
+      <div class="file-header">
+        <span class="file-index">{{ project.id === 'homelab' ? project.infrastructure!.code : project.id === 'shell' ? 'PRJ_002' : 'PRJ_003' }}</span>
+        <span class="file-state" [class.operational]="project.id === 'homelab'">{{ (project.id === 'homelab' ? 'Operativo' : project.id === 'shell' ? 'Prototipo' : project.status) | translate }}</span>
+      </div>
       <div class="file-body">
-        <div class="visual-group"><div class="file-visual" aria-hidden="true">
+        <div class="summary-icon" aria-hidden="true">
+          <svg *ngIf="project.id === 'homelab'" viewBox="0 0 32 32" focusable="false"><rect x="5" y="4" width="22" height="10" rx="2"/><rect x="5" y="18" width="22" height="10" rx="2"/><path d="M10 9h1m-1 14h1"/></svg>
+          <svg *ngIf="project.id === 'shell'" viewBox="0 0 28 28" focusable="false"><rect x="4" y="4" width="20" height="20" rx="3"/><path d="m9 10 4 4-4 4m7 0h4"/></svg>
+          <svg *ngIf="project.id === 'habitflow'" viewBox="0 0 28 28" focusable="false"><rect x="3" y="5" width="22" height="20" rx="2"/><path d="M3 11h22M9 2v6m10-6v6m-10 9 4 4 6-7"/></svg>
+        </div>
+        <div class="file-copy">
+          <h3 [id]="'project-title-' + project.id">{{ project.title }}</h3>
+          <p class="file-type">{{ (project.id === 'habitflow' ? 'Seguimiento de hábitos y productividad' : project.subtitle) | translate }}</p>
+          <p *ngIf="project.id === 'homelab'" class="file-description">{{ 'Infraestructura Linux autogestionada enfocada en contenedores, redes privadas, observabilidad, seguridad y copias de seguridad.' | translate }}</p>
+        </div>
+      </div>
+      <div *ngIf="project.id === 'homelab'" class="hardware-strip">
+        <div class="hardware-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="1"/><rect x="9" y="9" width="6" height="6"/><path d="M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3m14-8h3m-3 4h3m-3 4h3"/></svg><strong>{{ '4 núcleos' | translate }}</strong><span class="hardware-label">AMD A6-6310</span></div>
+        <div class="hardware-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18v11H3zM6 17v3m4-3v3m4-3v3m4-3v3M6 9v5m4-5v5m4-5v5m4-5v5"/></svg><strong>8 GB</strong><span class="hardware-label">{{ 'Memoria' | translate }}</span></div>
+        <div class="hardware-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 4-3 9v7h20v-7l-3-9zM2 13h20m-6 3h3M7 8h10"/></svg><strong>500 GB</strong><span class="hardware-label">{{ 'Almacenamiento' | translate }}</span></div>
+      </div>
+      <div class="file-footer">
+        <div class="file-meta"><div class="tags" [attr.aria-label]="'Tecnologías destacadas' | translate"><span *ngFor="let tech of project.technologies.slice(0, project.id === 'homelab' ? 7 : 3)">{{ tech }}</span></div></div>
+        <details class="file-details" (toggle)="projectOpen[project.id] = $any($event.target).open">
+          <summary [attr.aria-expanded]="projectOpen[project.id] || false" [attr.aria-label]="(projectOpen[project.id] ? 'Ocultar detalles del proyecto {title}' : 'Ver detalles del proyecto {title}') | translate: {title: project.title}"><span class="more-label">{{ 'Ver detalles del proyecto' | translate }}</span><span class="less-label">{{ 'Ocultar detalles del proyecto' | translate }}</span><svg class="disclosure-chevron" viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg></summary>
+          <div class="expanded-project">
+            <p class="retained-metadata">{{ project.subtitle | translate }} · {{ project.status | translate }}</p>
+            <p *ngIf="project.infrastructure" class="retained-description">{{ project.description | translate }}</p>
+            <p *ngIf="project.id !== 'homelab'" class="retained-summary">{{ (project.id === 'habitflow' ? 'Seguimiento de hábitos personales; concepto en desarrollo.' : 'Coordinación experimental de tareas DAG; sin integración real confirmada.') | translate }}</p>
+        <div class="visual-group"><app-homelab-illustration *ngIf="project.id === 'homelab'" [layers]="project.infrastructure!.layers"></app-homelab-illustration><div *ngIf="project.id !== 'homelab'" class="file-visual" aria-hidden="true">
           <div *ngIf="project.id === 'habitflow'; else shellDiagram" class="habit-illustration" aria-hidden="true">
             <svg class="calendar-frame" viewBox="0 0 96 96" focusable="false"><rect x="13" y="20" width="70" height="64" rx="7"/><path d="M13 38h70M31 12v16M65 12v16M34 60l10 10 20-23"/></svg>
             <div class="habit-calendar"><span *ngFor="let cell of [0,1,2,3,4,5,6,7,8,9,10,11,12,13]" [class.checked]="cell % 3 !== 0">{{ cell % 3 !== 0 ? '✓' : '·' }}</span></div>
@@ -23,23 +51,26 @@
               <rect x="54" y="80" width="72" height="14" rx="2"/><text x="90" y="90" text-anchor="middle">{{ 'PERSISTENCIA' | translate }}</text>
             </svg>
           </div></ng-template>
-        </div><p class="visual-caption">{{ 'Conceptual' | translate }}<span class="caption-context"> {{ '· Ilustración conceptual · No es telemetría ni demostración de un producto terminado.' | translate }}</span></p></div>
-        <div class="file-copy">
-          <div class="file-header"><span class="file-index">{{ project.id === 'habitflow' ? 'PRJ_001' : 'PRJ_002' }}</span><span class="file-state">{{ (project.id === 'shell' ? 'Prototipo' : project.status) | translate }}<span *ngIf="project.id === 'shell'" class="caption-context"> · {{ project.status | translate }}</span></span></div>
-          <h3 [id]="'project-title-' + project.id">{{ project.title }}</h3>
-          <p class="file-type">{{ project.subtitle | translate }}</p>
-          <p class="file-description">{{ (project.id === 'habitflow' ? 'Seguimiento de hábitos personales; concepto en desarrollo.' : 'Coordinación experimental de tareas DAG; sin integración real confirmada.') | translate }}</p>
-        </div>
-      </div>
-      <div class="file-footer"><div class="file-meta"><div class="tags" [attr.aria-label]="'Tecnologías destacadas' | translate"><span *ngFor="let tech of project.technologies.slice(0, 3)">{{ tech }}</span></div></div>
-      <details class="file-details"><summary><span class="more-label">{{ 'Ver detalles de {title}' | translate: {title: project.title} }}</span><span class="less-label">{{ 'Ver menos' | translate }}<span class="sr-only">{{ ' de {title}' | translate: {title: project.title} }}</span></span></summary>
+        </div><p *ngIf="project.id !== 'homelab'" class="visual-caption">{{ 'Conceptual' | translate }}<span class="caption-context"> {{ '· Ilustración conceptual · No es telemetría ni demostración de un producto terminado.' | translate }}</span></p></div>
         <p *ngIf="project.id === 'shell'" class="provider-note">{{ 'PROVEEDORES SIMULADOS ≠ INTEGRACIONES REALES' | translate }}</p>
-        <div class="detail-grid">
+        <div *ngIf="project.infrastructure as infrastructure" class="homelab-details">
+          <div class="homelab-overview"><h4>{{ 'Descripción completa' | translate }}</h4><p *ngFor="let paragraph of infrastructure.overview">{{ paragraph | translate }}</p></div>
+          <p><strong>{{ 'Fecha de inicio' | translate }}:</strong> {{ infrastructure.startedAt | translate }}</p>
+          <h4>{{ 'Hardware reutilizado' | translate }}</h4><dl class="hardware-list"><div *ngFor="let item of infrastructure.hardware"><dt>{{ item.label | translate }}</dt><dd>{{ item.value | translate }}</dd></div></dl>
+          <h4>{{ 'Componentes implementados' | translate }}</h4><div class="component-list implemented-components"><section *ngFor="let group of infrastructure.components"><h5>{{ group.title | translate }}</h5><p>{{ group.technologies.join(' · ') }}</p><ul><li *ngFor="let note of group.notes">{{ note | translate }}</li></ul></section></div>
+          <div class="component-list detail-cards">
+            <section class="key-features"><h5>{{ 'Características destacadas' | translate }}</h5><ul><li *ngFor="let feature of infrastructure.features">{{ feature | translate }}</li></ul></section>
+            <section class="planned-work"><h5>{{ 'Planificado / pendiente' | translate }}</h5><ul><li *ngFor="let plan of infrastructure.planned">{{ plan | translate }}</li></ul></section>
+          </div>
+        </div>
+        <div *ngIf="!project.infrastructure" class="detail-grid">
           <div><h4>{{ 'Descripción completa' | translate }}</h4><p>{{ project.description | translate }}</p><h4>{{ 'Problema y objetivo' | translate }}</h4><p *ngIf="project.id === 'habitflow'; else shellObjective">{{ 'Organizar rutinas personales y seguir el progreso de los hábitos mediante una aplicación de productividad.' | translate }}</p><ng-template #shellObjective><p>{{ 'Explorar la coordinación de tareas de agentes, dependencias y ciclos de ejecución en un entorno experimental.' | translate }}</p></ng-template></div>
           <div><h4>{{ 'Arquitectura prevista' | translate }}</h4><p *ngIf="project.id === 'habitflow'; else shellArchitecture">{{ 'Arquitectura desacoplada con frontend Vue.js y backend FastAPI; API REST, acceso asíncrono a datos y migraciones con Alembic dentro del alcance.' | translate }}</p><ng-template #shellArchitecture><p>{{ 'Motor concurrente en Rust con Tokio, dependencias DAG y persistencia local SQLite dentro del alcance.' | translate }}</p></ng-template><h4>{{ 'Alcance técnico previsto' | translate }}</h4><ul><li *ngFor="let item of project.scope">{{ item | translate }}</li></ul></div>
           <div><h4>{{ 'Stack y estado' | translate }}</h4><p>{{ project.technologies.join(' · ') }}</p><p>{{ project.highlights | translate }}</p><p *ngIf="project.id === 'shell'">{{ 'Prototipo experimental con proveedores de modelos simulados. Sin integraciones reales confirmadas; no es una plataforma lista para producción.' | translate }}</p></div>
         </div>
-      </details></div>
+          </div>
+        </details>
+      </div>
     </article>
   </div>
 </section>
