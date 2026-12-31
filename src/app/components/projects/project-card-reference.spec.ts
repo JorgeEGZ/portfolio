@@ -4,7 +4,7 @@ import { LocaleService } from '../../i18n/locale.service';
 import { ProjectsComponent } from './projects.component';
 import { HomelabIllustrationComponent } from './homelab-illustration.component';
 
-const shortEnglish = 'Self-hosted Linux infrastructure focused on containerization, private networking, observability, security and backups.';
+const shortEnglish = 'Personal Linux infrastructure on a Dell OptiPlex 3050, with containers, private access, hardware and energy observability, security, and encrypted backups.';
 
 // Read only rendered disclosure content, excluding decorative/accessibility-only text.
 function visibleText(root: Element): string {
@@ -71,8 +71,8 @@ describe('Reference-composed personal project cards', () => {
     expect(card.querySelector('.file-description')?.textContent?.trim()).toBe(shortEnglish);
     const tiles = Array.from(card.querySelectorAll<HTMLElement>('.hardware-strip .hardware-tile'));
     expect(tiles.length).toBe(3);
-    expect(tiles.map(tile => tile.querySelector('strong')?.textContent?.trim())).toEqual(['4 cores', '8 GB', '500 GB']);
-    expect(tiles.map(tile => tile.querySelector('.hardware-label')?.textContent?.trim())).toEqual(['AMD A6-6310', 'Memory', 'Storage']);
+    expect(tiles.map(tile => tile.querySelector('strong')?.textContent?.trim())).toEqual(['4 cores', '16 GB', '256 GB NVMe + 1 TB HDD']);
+    expect(tiles.map(tile => tile.querySelector('.hardware-label')?.textContent?.trim())).toEqual(['Intel Core i5-7500T', 'Memory', 'Storage']);
     expect(tiles.every(tile => !!tile.querySelector('svg'))).toBeTrue();
     if (tiles.length === 3) {
       const boxes = tiles.map(tile => tile.getBoundingClientRect());
@@ -145,7 +145,7 @@ describe('Reference-composed personal project cards', () => {
     const details = cards[0].querySelector('details')!; details.open = true;
     locale.setLocale('es'); fixture.detectChanges();
     expect(cards[0].querySelector('.file-state')?.textContent?.trim()).toBe('Operativo');
-    expect(cards[0].querySelector('.file-description')?.textContent).toContain('copias de seguridad');
+    expect(cards[0].querySelector('.file-description')?.textContent).toContain('backups cifrados');
     expect(cards[0].querySelector('.hardware-strip')?.textContent).toContain('4 núcleos');
     expect(cards[0].querySelector('.hardware-strip')?.textContent).toContain('Memoria');
     expect(visibleText(cards[1].querySelector('summary')!)).toBe('Ver detalles del proyecto');

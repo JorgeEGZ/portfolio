@@ -18,13 +18,13 @@
         <div class="file-copy">
           <h3 [id]="'project-title-' + project.id">{{ project.title }}</h3>
           <p class="file-type">{{ (project.id === 'habitflow' ? 'Seguimiento de hábitos y productividad' : project.subtitle) | translate }}</p>
-          <p *ngIf="project.id === 'homelab'" class="file-description">{{ 'Infraestructura Linux autogestionada enfocada en contenedores, redes privadas, observabilidad, seguridad y copias de seguridad.' | translate }}</p>
+          <p *ngIf="project.id === 'homelab'" class="file-description">{{ 'Infraestructura personal Linux en un Dell OptiPlex 3050, con contenedores, acceso privado, observabilidad de hardware y energía, seguridad y backups cifrados.' | translate }}</p>
         </div>
       </div>
       <div *ngIf="project.id === 'homelab'" class="hardware-strip">
-        <div class="hardware-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="1"/><rect x="9" y="9" width="6" height="6"/><path d="M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3m14-8h3m-3 4h3m-3 4h3"/></svg><strong>{{ '4 núcleos' | translate }}</strong><span class="hardware-label">AMD A6-6310</span></div>
-        <div class="hardware-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18v11H3zM6 17v3m4-3v3m4-3v3m4-3v3M6 9v5m4-5v5m4-5v5m4-5v5"/></svg><strong>8 GB</strong><span class="hardware-label">{{ 'Memoria' | translate }}</span></div>
-        <div class="hardware-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 4-3 9v7h20v-7l-3-9zM2 13h20m-6 3h3M7 8h10"/></svg><strong>500 GB</strong><span class="hardware-label">{{ 'Almacenamiento' | translate }}</span></div>
+        <div class="hardware-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="1"/><rect x="9" y="9" width="6" height="6"/><path d="M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3m14-8h3m-3 4h3m-3 4h3"/></svg><strong>{{ '4 núcleos' | translate }}</strong><span class="hardware-label">Intel Core i5-7500T</span></div>
+        <div class="hardware-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18v11H3zM6 17v3m4-3v3m4-3v3m4-3v3M6 9v5m4-5v5m4-5v5m4-5v5"/></svg><strong>16 GB</strong><span class="hardware-label">{{ 'Memoria' | translate }}</span></div>
+        <div class="hardware-tile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 4-3 9v7h20v-7l-3-9zM2 13h20m-6 3h3M7 8h10"/></svg><strong>256 GB NVMe + 1 TB HDD</strong><span class="hardware-label">{{ 'Almacenamiento' | translate }}</span></div>
       </div>
       <div class="file-footer">
         <div class="file-meta"><div class="tags" [attr.aria-label]="'Tecnologías destacadas' | translate"><span *ngFor="let tech of project.technologies.slice(0, project.id === 'homelab' ? 7 : 3)">{{ tech }}</span></div></div>

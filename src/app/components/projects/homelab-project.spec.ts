@@ -20,7 +20,7 @@ describe('Personal project public presentation', () => {
     expect(files[0].classList.contains('file-featured')).toBeTrue();
     expect(files[0].querySelector('.homelab-figure')).toBeTruthy();
     expect(files[0].querySelector('.shell-illustration, .habit-illustration')).toBeNull();
-    expect(files[0].querySelector('.file-description')?.textContent).toContain('Infraestructura Linux autogestionada enfocada en contenedores');
+    expect(files[0].querySelector('.file-description')?.textContent).toContain('Infraestructura personal Linux en un Dell OptiPlex 3050');
     expect(files[0].querySelector('details .retained-description')?.textContent).toContain(fixture.componentInstance.projects[0].description);
     expect(files[0].querySelectorAll('.tags span').length).toBe(7);
     expect(files[1].querySelector('.shell-flow .signal')).toBeTruthy();
@@ -52,7 +52,7 @@ describe('Personal project public presentation', () => {
     const planned = details.querySelector('.planned-work') as HTMLElement;
     expect(planned.querySelector('h5')?.textContent).toContain('Planificado');
     infrastructure.planned.forEach(value => expect(planned.textContent).toContain(value));
-    expect(text).toContain('7 copias diarias, 4 semanales y 3 mensuales');
+    expect(text).toContain('Políticas de retención de backups.');
     expect(text).toContain('Pruebas parciales de restauración');
     expect(details.querySelectorAll('.homelab-overview p').length).toBe(3);
     expect(host.querySelectorAll('details').length).toBe(3);
@@ -71,7 +71,7 @@ describe('Personal project public presentation', () => {
     const cards = host.querySelector('.homelab-details > .detail-cards.component-list') as HTMLElement;
     const features = cards?.querySelector('section.key-features') as HTMLElement;
     const planned = cards?.querySelector('section.planned-work') as HTMLElement;
-    expect(implemented.querySelectorAll(':scope > section').length).toBe(7);
+    expect(implemented.querySelectorAll(':scope > section').length).toBe(8);
     expect(cards?.querySelectorAll(':scope > section').length).toBe(2);
     expect(features?.querySelector('h5')).toBeTruthy();
     expect(planned?.querySelector('h5')).toBeTruthy();
@@ -82,8 +82,8 @@ describe('Personal project public presentation', () => {
       expect(planned.querySelector('h5')?.textContent?.trim()).toBe(locale.translate('Planificado / pendiente'));
       expect(Array.from(features.querySelectorAll('li'), li => li.textContent?.trim())).toEqual(infrastructure.features.map(value => locale.translate(value)));
       expect(Array.from(planned.querySelectorAll('li'), li => li.textContent?.trim())).toEqual(infrastructure.planned.map(value => locale.translate(value)));
-      const backup = implemented.querySelector(':scope > section:last-child')!;
-      expect(Array.from(backup.querySelectorAll('li'), li => li.textContent?.trim())).toEqual(infrastructure.components.at(-1)!.notes.map(value => locale.translate(value)));
+      const backup = implemented.querySelector(':scope > section:nth-child(7)')!;
+      expect(Array.from(backup.querySelectorAll('li'), li => li.textContent?.trim())).toEqual(infrastructure.components[6].notes.map(value => locale.translate(value)));
     }
     const reference = implemented.querySelector('section') as HTMLElement;
     const style = (element: Element) => getComputedStyle(element);
@@ -154,6 +154,7 @@ describe('Personal project public presentation', () => {
       css.textContent = Array.from(sheet!.cssRules, rule => rule.cssText).join('\n');
       doc.head.appendChild(css);
       const grid = rendered.cloneNode(true) as HTMLElement;
+      grid.querySelector(':scope > section:last-child')?.remove(); // Exercise the existing odd-card rule independently of the new even layout.
       doc.body.appendChild(grid);
       const style = (element: Element) => frame.contentWindow!.getComputedStyle(element);
       const cards = Array.from(grid.querySelectorAll(':scope > section')) as HTMLElement[];
@@ -171,7 +172,7 @@ describe('Personal project public presentation', () => {
       expect(style(list).gridTemplateColumns.split(' ').length).toBe(2);
       expect(style(list).display).toBe(style((host.querySelector('.detail-cards ul') as HTMLElement)).display);
       expect(style(list).columnGap).toBe(style((host.querySelector('.detail-cards ul') as HTMLElement)).columnGap);
-      expect(last.querySelectorAll('li').length).toBe(6);
+      expect(last.querySelectorAll('li').length).toBe(5);
       const bounds = (element: Element) => element.getBoundingClientRect();
       expect(bounds(title).width).toBeCloseTo(bounds(last).width - parseFloat(style(last).paddingLeft) - parseFloat(style(last).paddingRight), 0);
       expect(bounds(technologies).width).toBeCloseTo(bounds(title).width, 0);
@@ -227,6 +228,18 @@ describe('Personal project public presentation', () => {
     fixture.destroy();
   });
 
+  it('translates CPU and DRAM energy observability in the English diagram without Spanish leakage', () => {
+    const fixture = TestBed.createComponent(ProjectsComponent);
+    TestBed.inject(LocaleService).setLocale('en');
+    fixture.detectChanges();
+    const text = (fixture.nativeElement as HTMLElement).querySelectorAll('.diagram-layer')[5]?.textContent || '';
+    expect(text).toContain('SMART');
+    expect(text).toContain('Intel RAPL');
+    expect(text).toContain('CPU and DRAM energy');
+    expect(text).not.toContain('energía');
+    fixture.destroy();
+  });
+
   it('translates EN → ES → EN without losing independent details state', () => {
     const fixture = TestBed.createComponent(ProjectsComponent);
     const locale = TestBed.inject(LocaleService);
@@ -236,7 +249,7 @@ describe('Personal project public presentation', () => {
     const details = Array.from(host.querySelectorAll('details')) as HTMLDetailsElement[];
     details[0].open = true;
     details[2].open = true;
-    for (const [language, phrase] of [['en', 'Self-hosted Linux infrastructure focused on containerization'], ['es', 'Infraestructura Linux autogestionada enfocada en contenedores'], ['en', 'Self-hosted Linux infrastructure focused on containerization']] as const) {
+    for (const [language, phrase] of [['en', 'Personal Linux infrastructure on a Dell OptiPlex 3050'], ['es', 'Infraestructura personal Linux en un Dell OptiPlex 3050'], ['en', 'Personal Linux infrastructure on a Dell OptiPlex 3050']] as const) {
       locale.setLocale(language);
       fixture.detectChanges();
       expect(files[0].querySelector('.file-description')?.textContent).toContain(phrase);

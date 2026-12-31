@@ -25,69 +25,58 @@ describe('Public Homelab portfolio contract', () => {
     expect([p.subtitle, p.category, p.status, p.description]).toEqual([
       'Self-Hosted Infrastructure & DevOps Lab', 'Infraestructura, DevOps y administración de sistemas',
       'Operativo, en evolución continua',
-      'Laboratorio personal de infraestructura Linux autogestionada, enfocado en el despliegue de servicios contenerizados, redes privadas, observabilidad, seguridad y recuperación de datos.'
+      'Infraestructura personal Linux operativa en un Dell OptiPlex 3050, con servicios contenerizados, acceso privado, observabilidad de hardware y energía, seguridad y backups cifrados.'
     ]);
     expect(p.technologies).toEqual(['Oracle Linux', 'Docker', 'Nginx', 'Prometheus', 'Grafana', 'Tailscale', 'Restic']);
     expect(p.infrastructure?.code).toBe('PRJ_001');
     expect(p.infrastructure?.startedAt).toBe('Diciembre de 2026');
-    expect(p.infrastructure?.overview).toEqual([
-      'Diseño, implementación y administración de un laboratorio personal de infraestructura sobre Oracle Linux, reutilizando hardware existente para construir un entorno funcional de servicios autogestionados.',
-      'El proyecto integra contenedores Docker, bases de datos, proxy inverso, conectividad privada, monitorización de recursos, auditoría de seguridad y estrategias de respaldo local y remoto.',
-      'Su objetivo es fortalecer conocimientos prácticos en administración de sistemas Linux, DevOps, redes, observabilidad, seguridad y continuidad operativa mediante una infraestructura real en constante evolución.'
-    ]);
+    expect(p.infrastructure?.overview).toHaveSize(3);
+    expect(p.infrastructure?.overview.join(' ')).toContain('Dell OptiPlex 3050');
   });
 
-  it('includes all eight hardware facts and implemented component groups with recovery limits', () => {
-    const data = service.getProjects()[0].infrastructure!;
-    expect(data.hardware).toEqual([
-      {label:'Equipo',value:'Lenovo G40-45'}, {label:'Procesador',value:'AMD A6-6310, 4 núcleos y 4 hilos'},
-      {label:'Memoria RAM',value:'8 GB'}, {label:'Almacenamiento',value:'HDD SATA de 500 GB'},
-      {label:'Sistema operativo',value:'Oracle Linux 9.9'}, {label:'Sistema de archivos',value:'XFS'},
-      {label:'Gestión de almacenamiento',value:'LVM'}, {label:'Conectividad',value:'Wi-Fi'}
+  it('publishes only confirmed Dell hardware and separates implemented energy monitoring from pending validation', () => {
+    const p = service.getProjects()[0];
+    const d = p.infrastructure!;
+    expect(d.hardware).toEqual([
+      {label:'Equipo',value:'Dell OptiPlex 3050'}, {label:'Procesador',value:'Intel Core i5-7500T'},
+      {label:'CPU',value:'4 núcleos / 4 hilos'}, {label:'Memoria RAM',value:'16 GB'},
+      {label:'Almacenamiento principal',value:'SSD NVMe de 256 GB'},
+      {label:'Almacenamiento secundario',value:'HDD HGST de 1 TB'},
+      {label:'Sistema operativo',value:'Oracle Linux 9.9'}, {label:'Sistema de archivos',value:'XFS'}
     ]);
-    expect(data.components.map(c => c.title)).toEqual(['Administración de sistemas','Contenedores','Redes y acceso remoto','Bases de datos','Monitorización y observabilidad','Seguridad y auditoría','Backups y recuperación']);
-    expect(data.components.map(c => c.technologies)).toEqual([
-      ['Oracle Linux','Systemd','Bash','Cockpit','LVM','XFS','SMARTD'],
-      ['Docker','Docker Compose','Portainer'], ['Nginx Reverse Proxy','Tailscale','SSH'],
-      ['PostgreSQL','Redis'], ['Prometheus','Grafana','Node Exporter','Uptime Kuma'],
-      ['SELinux','Firewalld','SSH hardening','Auditd','AIDE','Trivy','Lynis'],
-      ['Restic','Rclone','Google Drive']
-    ]);
-    expect(data.components.map(c => c.notes)).toEqual([
-      [], ['Administración de servicios contenerizados.'],
-      ['Acceso remoto mediante red privada.','Servicios internos sin exposición pública directa.'], [],
-      ['Monitorización de recursos del servidor.','Monitorización de disponibilidad de servicios.','Notificaciones mediante Telegram.'],
-      ['Verificación de integridad de archivos.','Auditoría de seguridad y análisis de vulnerabilidades.'],
-      ['Copias de seguridad locales.','Copias de bases de datos y configuraciones.','Almacenamiento remoto mediante Google Drive.','Snapshots cifrados.','Políticas de retención: 7 copias diarias, 4 semanales y 3 mensuales.','Pruebas aisladas de restauración de servicios y datos.']
-    ]);
-    expect(data.components[6].notes).toContain('Políticas de retención: 7 copias diarias, 4 semanales y 3 mensuales.');
-    expect(data.components[6].notes).toContain('Pruebas aisladas de restauración de servicios y datos.');
-    expect(data.components[2].notes).toContain('Servicios internos sin exposición pública directa.');
+    expect(d.components).toHaveSize(8);
+    expect(d.components[7].technologies).toEqual(['SMART','Intel RAPL','Grafana']);
+    expect(d.features).toHaveSize(13);
+    expect(d.planned).toHaveSize(6);
+    expect(d.planned).toContain('Validación de la ejecución programada de backups');
+    expect(d.layers[5].technologies).toContain('Intel RAPL');
+    expect(JSON.stringify(p)).not.toMatch(/Lenovo|AMD A6|SMARTD|Lynis|Migración del almacenamiento|7 copias diarias/);
   });
 
-  it('separates eleven implemented features from five planned improvements and describes nine conceptual layers', () => {
+  it('lists implemented components, planned work and conceptual layers without conflating restoration validation', () => {
     const d = service.getProjects()[0].infrastructure!;
-    expect(d.features).toEqual(['Infraestructura autogestionada','Administración de sistemas Linux','Orquestación mediante Docker Compose','Conectividad privada y acceso remoto','Proxy inverso','Monitorización y observabilidad','Verificación de integridad del sistema','Auditoría y análisis de seguridad','Copias de seguridad cifradas','Pruebas parciales de restauración','Reutilización de hardware']);
-    expect(d.planned).toEqual(['Automatización de infraestructura con Ansible','Integración de pipelines CI/CD','Migración del almacenamiento HDD a SSD','Validación integral de recuperación ante desastres','Mejoras continuas de seguridad y automatización operativa']);
-    expect(d.layers).toEqual([
-      {title:'Acceso privado',technologies:['Tailscale','SSH']}, {title:'Sistema anfitrión',technologies:['Oracle Linux']},
-      {title:'Proxy inverso',technologies:['Nginx']}, {title:'Contenedores',technologies:['Docker','Docker Compose']},
-      {title:'Datos',technologies:['PostgreSQL','Redis']}, {title:'Observabilidad',technologies:['Prometheus','Grafana','Node Exporter','Uptime Kuma']},
-      {title:'Administración',technologies:['Portainer','Cockpit']}, {title:'Seguridad',technologies:['SELinux','Firewalld','herramientas de auditoría']},
-      {title:'Copias de seguridad',technologies:['Restic','rclone','almacenamiento remoto']}
-    ]);
+    expect(d.components.map(c => c.title)).toEqual(['Administración de sistemas','Contenedores','Redes y acceso remoto','Bases de datos','Monitorización y observabilidad','Seguridad y auditoría','Backups y recuperación','Monitorización de hardware y energía']);
+    expect(d.components[0].technologies).toEqual(['Oracle Linux 9.9','Systemd','Bash','Cockpit','XFS']);
+    expect(d.components[6].notes).toContain('Backups automatizados mediante timers de systemd.');
+    expect(d.components[6].notes).toContain('Políticas de retención de backups.');
+    expect(d.components[6].notes).toContain('Pruebas aisladas de restauración parcial.');
+    expect(d.components[7].notes).toEqual(['Monitorización de la salud de discos.','Monitorización del consumo energético.','Métricas de potencia del paquete CPU y DRAM.','Panel de monitorización energética en Grafana.']);
+    expect(d.features).toEqual(service.getProjects()[0].scope);
+    expect(d.planned).toEqual(['Automatización de infraestructura con Ansible','Integración de pipelines CI/CD','Validación integral de recuperación ante desastres','Remediación de vulnerabilidades y mejoras de seguridad','Validación de la ejecución programada de backups','Optimización continua de la infraestructura']);
+    expect(d.layers).toHaveSize(9);
+    expect(d.layers[5].technologies).toEqual(['Prometheus','Grafana','Node Exporter','Uptime Kuma','SMART','Intel RAPL','energía CPU y DRAM']);
   });
 
   it('uses canonical Spanish labels and includes database and notification practice in personal skills', () => {
     const project = service.getProjects()[0];
     expect(project.infrastructure!.components.map(c => c.title)).toEqual([
       'Administración de sistemas','Contenedores','Redes y acceso remoto','Bases de datos',
-      'Monitorización y observabilidad','Seguridad y auditoría','Backups y recuperación'
+      'Monitorización y observabilidad','Seguridad y auditoría','Backups y recuperación','Monitorización de hardware y energía'
     ]);
     expect(project.infrastructure!.layers[8].title).toBe('Copias de seguridad');
     expect(HOMELAB_CAPABILITIES.map(c => c.name)).toEqual(HOMELAB_SKILL_GROUPS.map(s => s.title));
     expect(HOMELAB_SKILL_GROUPS[1].technologies).toEqual(['Docker','Docker Compose','Portainer','PostgreSQL','Redis']);
-    expect(HOMELAB_SKILL_GROUPS[3].technologies).toEqual(['Prometheus','Grafana','Node Exporter','Uptime Kuma','Telegram']);
+    expect(HOMELAB_SKILL_GROUPS[3].technologies).toEqual(['Prometheus','Grafana','Node Exporter','Uptime Kuma','Telegram','SMART','Intel RAPL']);
     expect(HOMELAB_SKILL_GROUPS[1].note).toContain('Práctica personal — Homelab');
     expect(HOMELAB_SKILL_GROUPS[3].note).toContain('Práctica personal — Homelab');
     expect(project.technologies).toEqual(['Oracle Linux','Docker','Nginx','Prometheus','Grafana','Tailscale','Restic']);

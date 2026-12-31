@@ -62,13 +62,13 @@ describe('Technology sections locale presentation', () => {
     }
   });
 
-  it('translates the public hardware-reuse and verified-partial-recovery summary without claiming full recovery', () => {
+  it('translates hardware and energy monitoring and partial recovery tests without claiming full recovery validation', () => {
     const locale = TestBed.inject(LocaleService);
     const summary = TestBed.inject(PortfolioService).getProjects().find(project => project.id === 'homelab')!.highlights;
     locale.setLocale('en');
-    expect(locale.translate(summary)).toBe('Hardware repurposing · Self-hosted services · Verified partial recovery');
+    expect(locale.translate(summary)).toBe('Hardware and energy monitored · Automated backups · Partial recovery tests');
     locale.setLocale('es');
-    expect(locale.translate(summary)).toBe('Reutilización de hardware · Servicios autogestionados · Recuperación parcial verificada');
+    expect(locale.translate(summary)).toBe('Hardware y energía monitorizados · Backups automatizados · Pruebas parciales de recuperación');
   });
 
   it('round-trips both projects including scope and statuses while native sibling disclosure stays closed', async () => {
@@ -87,9 +87,9 @@ describe('Technology sections locale presentation', () => {
       expect(cards.map(card => card.querySelector('.file-index')?.textContent)).toEqual(['PRJ_001', 'PRJ_002', 'PRJ_003']);
       const homelab = cards[0];
       expect(homelab.querySelector('.file-state')?.textContent?.trim()).toBe(english ? 'Operational' : 'Operativo');
-      expect(homelab.querySelector('.file-description')?.textContent).toContain(english ? 'Self-hosted Linux infrastructure focused on containerization' : 'Infraestructura Linux autogestionada enfocada en contenedores');
+      expect(homelab.querySelector('.file-description')?.textContent).toContain(english ? 'Personal Linux infrastructure on a Dell OptiPlex 3050' : 'Infraestructura personal Linux en un Dell OptiPlex 3050');
       expect(homelab.querySelector('details .retained-metadata')?.textContent).toContain(english ? 'Operational, continuously evolving' : 'Operativo, en evolución continua');
-      expect(homelab.querySelector('details .retained-description')?.textContent).toContain(english ? 'Self-hosted Linux infrastructure lab' : 'Laboratorio personal de infraestructura Linux autogestionada');
+      expect(homelab.querySelector('details .retained-description')?.textContent).toContain(english ? 'Operational personal Linux infrastructure' : 'Infraestructura personal Linux operativa');
       expect(homelab.querySelector('.planned-work h5')?.textContent).toContain(english ? 'Planned / pending' : 'Planificado / pendiente');
       expect(homelab.querySelector('.homelab-figure')?.getAttribute('aria-label')).toContain(english ? 'Conceptual Homelab architecture' : 'Arquitectura conceptual del Homelab');
       expect(host.querySelector('a[href]')).toBeNull();
